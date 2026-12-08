@@ -45,14 +45,14 @@ Par conséquent, l'objet `FMTDevelopment` est associé à un objet `FMTMask`, qu
 
 {{< figure src="docs/FMTdevelopment_explain_FR.png" >}}
 
-`FMTDevelopment` est la classe parente de deux classes, `FMTActualDevelopment` et `FMTFuturDevelopment`. Un `FMTActualDevelopment` représente toujours une strate en début d'horizon de planification et contient donc l'information de la superficie de la strate. Les `FMTFuturDevelopment` sont les futurs possibles et donc aucune superficie ne leur est attribuée au départ. C'est le résultat de l'optimisation qui nous informe sur la répartitions future des superficies au travers du `FMTGraph`.
+`FMTDevelopment` est la classe parente de deux classes, `FMTActualDevelopment` et `FMTFuturDevelopment`. Un `FMTActualDevelopment` représente toujours une strate en début d'horizon de planification et contient donc l'information de la superficie de la strate. Les `FMTFuturDevelopment` sont les futurs possibles et donc aucune superficie ne leur est attribuée au départ. C'est le résultat de l'optimisation qui nous informe sur la répartition future des superficies au travers du `FMTGraph`.
 
 {{< figure src="docs/FMTgraph_extended_FR.png" >}}
 
 Voici ici quelques fonctions de la classe FMTDevelopment` qui peuvent être importantes pour manipuler le modèle à différente fins :
 
 - `FMTDevelopment.grow()` peut faire grandir le peuplement pour voir ce qu'il va devenir. Renvoie un `FMTFuturDevelopment` identique au `FMTDevelopment` à partir duquel la fonction est appelée mais avec un âge augmenté de 1
-- `FMTDevelopment.operable()` peut tester si une action donnée peut être appliquée à ce développement, sur la base d'une section de *yield*(une variable particulière, par exemple)
+- `FMTDevelopment.operable()` peut tester si une action donnée peut être appliquée à ce développement, sur la base d'une section de *yield* (une variable particulière, par exemple)
 - `FMTDevelopment.operate()` peut faire différentes actions sur la strate, et retourner un vecteur de `FMTDevelopmentPath`.
 
 Maintenant, nous pouvons regarder comment construire le "graphe complet" du modèle, qui est nécessaire pour résoudre le `FMTLpModel`.
@@ -231,7 +231,7 @@ if __name__ == "__main__":
 
 ## Résoudre le `FMTLpModel`
 
-Une fois que le graphe complet est construit, et que les contraintes et les objectifs sont fixés, le `FMTLpModel` peut être résolu en utilisant la fonction `FMTLpModel.initialSolve()`. La fonction renvoie une valeur `true` ou `false` selon que le modèle a été résolu avec succès. Si la résolution s'est bien passée, le modèle conserve la solution et cette dernière peut être interroger de différentes manières (un exemple est présenté plus bas). 
+Une fois que le graphe complet est construit, et que les contraintes et les objectifs sont fixés, le `FMTLpModel` peut être résolu en utilisant la fonction `FMTLpModel.initialSolve()`. La fonction renvoie une valeur `true` ou `false` selon que le modèle a été résolu avec succès. Si la résolution s'est bien passée, le modèle conserve la solution et cette dernière peut être interrogée de différentes manières (un exemple est présenté plus bas). 
 
 ## Construire le graphe avec une solution existante (construction partielle)
 
