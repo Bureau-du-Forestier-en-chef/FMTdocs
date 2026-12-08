@@ -115,7 +115,7 @@ slides:
          (i)Cellule --> Âge
          (i)Cellule --> Opérabilité
          (i)Globale --> Taille_des_blocs
-         (i)Globale --> Délai_dadjacence
+         (i)Globale --> Délai_d'adjacence
        }
        Intrants --> IA
       state Générateur {
@@ -209,7 +209,7 @@ Modèle IA de spatialisation (avec carbone)           :crit,des14,2023-02-01,202
   *OUTPUT NEP_Total
   *SOURCE ? ? ? _INVENT NEP
 
-  ;Inventaire de la biomasse anérienne et souterraine en (c)
+  ;Inventaire de la biomasse aérienne et souterraine en (c)
   *OUTPUT Biomasse_Total
   *SOURCE ? ? ? _INVENT AG_Biomass_C + ? ? ? _INVENT BG_Biomass_C
 
