@@ -29,7 +29,7 @@ L'idée est alors de trouver un calendrier "optimal" qui va réduire le moins po
 - On ajoute le calendrier au modèle, et on recalcule la solution du modèle.
 - On compare la quantité de bois récolté dans la première solution (sans calendrier) avec cette nouvelle solution (avec calendrier). On obtient le % de réduction de bois récoltable dont le calendrier est responsable.
 	- Le but est alors d'optimiser le calendrier pour réduire ce pourcentage autant que possible.
-- On réalise ensuite la boucle suivante (appellée un *greedy algorithm*) avec autant d'itérations que nécessaire :
+- On réalise ensuite la boucle suivante (appelée un *greedy algorithm*) avec autant d'itérations que nécessaire :
 	- On change le calendrier des COS de manière aléatoire tout en faisant en sorte qu'il continue de respecter toutes les contraintes spatiales
 	- On insère le calendrier dans le modèle et l'on recalcule la solution
 	- Si le calendrier a réduit le pourcentage de réduction de bois récoltable, on garde la modification aléatoire pour l'itération suivante
@@ -205,7 +205,7 @@ if __name__ == "__main__":
 				if "OSUPREC" == output.getname():
 					  nodeofoutput = output.getnodes(optimizationmodel.getarea(),optimizationmodel.getactions(),optimizationmodel.getyields())[0]
 					  break;
-		# On finit en définissant les paramètres nécessaires pour lancer le greedy algorithm : l'endroit ou mettre les outputs, et le temps maximal et le nombre d'itérations maximales pour l'algorithme.
+		# On finit en définissant les paramètres nécessaires pour lancer le greedy algorithm : l'endroit où mettre les outputs, et le temps maximal et le nombre maximal d'itérations pour l'algorithme.
 		outputsLocation = "./Outputs/outputCalendrier"
 		maximumIterations = 30
 		maximumTime = 1209600 # Temps maximum en seconde; ici, cela correspond à deux semaines.
