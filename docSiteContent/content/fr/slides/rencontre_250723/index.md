@@ -208,7 +208,7 @@ Projet du Bureau du Forestier en Chef du Québec.
        Intrants --> IA
       state Générateur {
        direction LR
-       Calcul_2328 --> Apprentisage
+       Calcul_2328 --> Apprentissage
      }
      State IA {
         Générateur --> Prédiction
@@ -305,7 +305,7 @@ BFEC-GCBM, mises à jour de FMT :en cours, 2023-07-10,2023-08-28
 section Génération de calendriers de COS
 Intégration des fonctions du chantier COS : en cours, 2023-04-17,2023-12-27
 section IA
-Modèles global et par sous-domaines d'intéligence artificielle  :done,2023-01-09,2023-05-01
+Modèles global et par sous-domaines d'intelligence artificielle  :done,2023-01-09,2023-05-01
 Tests IA :en cours,2023-04-03,2023-08-28 
 Entretien et débogage : ,2023-01-02,2023-12-27
 Support : ,2023-01-02,2023-12-27
