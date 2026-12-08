@@ -39,7 +39,7 @@ L'idée est alors de trouver un calendrier "optimal" qui va réduire le moins po
 
 {{% callout note %}}
 Il est possible de résoudre le problème de l'optimisation du calendrier avec des méthodes plus complexes, comme celle du *mixed integer programming* (MIP) pour obtenir une solution vraiment optimale.
-Cependant, ces algorithmes peuvent demander beaucoup trop de calcul pour des modèles de programmation linéaire qui concernent des paysages forestiers complexes. Dans ce cas-là, le *greedy algorithm* est utile pour éviter des temps de calcul trop longs.
+Cependant, ces algorithmes peuvent demander beaucoup trop de calcul pour des modèles de programmation linéaire qui concernent des paysages forestiers complexes. Dans ce cas-là, le *greedy algorithm* est utile pour éviter des temps de calcul trop long.
 {{% /callout %}}
 
 ## L'implémentation des COS dans des fichiers Woodstock
@@ -61,7 +61,7 @@ Pour ce qui est d'une action dans le modèle comme une coupe, le *yield* peut ê
 FMT propose plusieurs fonctions qui permettent de créer un calendrier optimisé d'ouverture et de fermeture de COS dans FMT. Ces fonctions nécessitent différents paramètres qui seront décrits ici.
 
 {{% callout warning %}}
-Cette documentation ne traitera pas du problème de la définition des COS, que l'on appelle le *clustering*. Idéalement, définir les COS (c.-à-d. attribuer des numéros de COS a des peuplements) devrait se faire en même temps qu'optimiser le calendrier; mais cela représente une opération très complexe. Ainsi, le clustering est généralement fait en amont de l'optimisation du calendrier, en regroupant des strates similaires et proches dans l'espace.
+Cette documentation ne traitera pas du problème de la définition des COS, que l'on appelle le *clustering*. Idéalement, définir les COS (c.-à-d. attribuer des numéros de COS à des peuplements) devrait se faire en même temps qu'optimiser le calendrier; mais cela représente une opération très complexe. Ainsi, le clustering est généralement fait en amont de l'optimisation du calendrier, en regroupant des strates similaires et proches dans l'espace.
 
 Ainsi, **pour pouvoir utiliser les fonctions suivantes, les COS doivent déjà avoir été insérés dans les fichiers du modèle sous forme de numéros de COS associés aux peuplements par des masques**. Voir la [section précédente](#limplémentation-des-cos-dans-des-fichiers-woodstock) pour plus d'information.
 {{% /callout %}}
@@ -78,10 +78,10 @@ Vous trouverez un exemple de cette création dans la [section suivante](#exemple
 Le calendrier d'ouverture et de fermeture des COS que FMT pourra créer par la suite est très sensible à ces différents paramètres. Si ceux-ci sont mal indiqués, FMT pourrait être incapable de trouver une solution réalisable au modèle.
 {{% /callout %}}
 
-- Le premier paramètre contient le COS à créer en soi. Celui-ci peut être construit à l'aide de la fonction `Heuristics.FMTOperatingArea()`, qui prend elle-même deux paramètres : le premier est le masque qui va décrire quels peuplements seront contenus dans ce COS, et le second est le `neihgbors perimeter`, ou *périmètre des voisins*. Ce second paramètre décrit le ratio du périmètre du COS que celui-ci doit avoir en commun avec un autre COS pour que les deux soient considérés comme voisins. Par exemple, si le périmètre des voisins est de 0.5, alors 50% du périmètre du COS doit être partagé avec un autre COS pour qu'ils soient considérés comme voisins.
+- Le premier paramètre contient le COS à créer en soi. Celui-ci peut être construit à l'aide de la fonction `Heuristics.FMTOperatingArea()`, qui prend elle-même deux paramètres : le premier est le masque qui va décrire quels peuplements seront contenus dans ce COS, et le second est le `neighbors perimeter`, ou *périmètre des voisins*. Ce second paramètre décrit le ratio du périmètre du COS que celui-ci doit avoir en commun avec un autre COS pour que les deux soient considérés comme voisins. Par exemple, si le périmètre des voisins est de 0.5, alors 50% du périmètre du COS doit être partagé avec un autre COS pour qu'ils soient considérés comme voisins.
 - Le deuxième paramètre est le `opening time`, ou le temps d'ouverture. Il définit combien de temps le COS doit rester ouvert lorsqu'il est ouvert sur une période. Par exemple, si le temps d'ouverture est de 5, alors le COS sera toujours ouvert pour 5 périodes à la fois.
-- Le troisième paramètre est le `return time`, ou temps de retour. Il correspond au nombre de périodes de temps qui doivent être respectés avant que le COS soit réouvert dans le futur. Par exemple, si le temps de retour est de 5, alors il doit y avoir au moins 5 périodes de temps entre deux ouvertures du COS.
-- Le quatrième paramètre est le `repetition pattern`, ou la répétition du patron de récolte. Il est supérieur ou égal à 1, et il va effectivement forcer le COS à suivre plusieurs fois un patron d'ouvertures/fermetures dans le temps qui correspond à une alternance entre son temps d'ouverture et de fermeture. Par exemple, pour un temps d'ouverture de 2, un temps de fermeture de 3 et une valeur de répétition du patron de récolte de 2, une fois le COS ouvert, il suivra automatiquement le calendrier "ouvert, ouvert, fermé, fermé, fermé, ouvert, ouvert, fermé, fermé, fermé", ce qui correspondant à 2 répétitions de ses paramètres d'ouverture et de fermeture.
+- Le troisième paramètre est le `return time`, ou temps de retour. Il correspond au nombre de périodes de temps qui doivent être respectées avant que le COS soit réouvert dans le futur. Par exemple, si le temps de retour est de 5, alors il doit y avoir au moins 5 périodes de temps entre deux ouvertures du COS.
+- Le quatrième paramètre est le `repetition pattern`, ou la répétition du patron de récolte. Il est supérieur ou égal à 1, et il va effectivement forcer le COS à suivre plusieurs fois un patron d'ouvertures/fermetures dans le temps qui correspond à une alternance entre son temps d'ouverture et de fermeture. Par exemple, pour un temps d'ouverture de 2, un temps de fermeture de 3 et une valeur de répétition du patron de récolte de 2, une fois le COS ouvert, il suivra automatiquement le calendrier "ouvert, ouvert, fermé, fermé, fermé, ouvert, ouvert, fermé, fermé, fermé", ce qui correspond à 2 répétitions de ses paramètres d'ouverture et de fermeture.
 - Le cinquième paramètre est la `green up period`, ou période de verdissement. Elle correspond au délai que doit attendre le COS pour être ouvert à nouveau si un COS voisin est récolté. Les COS voisins sont en retour trouvés grâce au périmètre des voisins donné plus tôt.
 - Le sixième paramètre est la `starting period`, ou période de départ. Elle correspond à la période à partir de laquelle le COS peut commencer à être ouvert dans le modèle.
 
@@ -101,12 +101,12 @@ Le fichier shapefile ou vectoriel peut contenir d'autres attributs par la suite;
 
 Pour cela, il est possible d'utiliser la fonction `getSchemeNeighbors()` d'un objet `FMTAreaParser` créé auparavant, et de lui fournir la liste de COS crée par le biais de `Heuristics.FMTOperatingAreaScheme()` (voir [section précédente](#création-des-cos-au-sein-dune-modèle-de-programmation-linéaire-dans-fmt)) ainsi que le fichier shapefile (ou un autre type de fichier vectoriel) qui contient les COS. Il suffit ensuite d'indiquer quels sont les champs du fichier shapefile qui contiennent les informations liées à l'âge des COS et leur aire. Il est possible d'utiliser des paramètres optionnels afin de ne pas considérer les COS avec des aires trop petites.
 
-En se faisant, la fonction `getSchemeNeighbors()` renverra une liste de COS similaire à celle créée par `Heuristics.FMTOperatingAreaScheme()`; cependant, pour chacun des COS, le vecteur indiquant la liste de leurs voisins spatiaux sera rempli.
+Ce faisant, la fonction `getSchemeNeighbors()` renverra une liste de COS similaire à celle créée par `Heuristics.FMTOperatingAreaScheme()`; cependant, pour chacun des COS, le vecteur indiquant la liste de leurs voisins spatiaux sera rempli.
 
 Cela devrait prendre la forme suivante :
 
 ```python
-# On créer l'objet FMTareaparser
+# On crée l'objet FMTareaparser
 areap = Parser.FMTareaparser()
 # On indique le chemin du fichier shapefile
 shapefileLocation = "./spatialCompartments.shp"
@@ -120,12 +120,12 @@ Pour plus d'informations, voir la [page doxygen de `FMTareaparser` et la section
 
 ### Création d'un *output node* lié aux actions influencées par le calendrier des COS.
 
-Afin de pouvoir commencer à optimiser le calendrier des COS (voir [section suivante](#lancement-du-greedy-algorithm-et-récupération-du-calendrier-optimisé)), il faut fournir à FMT différentes informations quand aux actions et aux peuplements qui seront affectés par les COS. Pour ce faire, FMT a besoin des `FMTOutputNode` liés aux actions qui seront visées par les ouvertures et fermeture de COS (par exemple, un type de coupes qui ne peuvent pas se faire trop proches les une des autres). Ces objets sont seulement utilisés parce qu'ils sont les plus utiles pour cette étape, et non pas parce qu'ils sont les seuls qui peuvent donner ces informations à FMT.
+Afin de pouvoir commencer à optimiser le calendrier des COS (voir [section suivante](#lancement-du-greedy-algorithm-et-récupération-du-calendrier-optimisé)), il faut fournir à FMT différentes informations quant aux actions et aux peuplements qui seront affectés par les COS. Pour ce faire, FMT a besoin des `FMTOutputNode` liés aux actions qui seront visées par les ouvertures et fermetures de COS (par exemple, un type de coupes qui ne peuvent pas se faire trop proches les unes des autres). Ces objets sont seulement utilisés parce qu'ils sont les plus utiles pour cette étape, et non pas parce qu'ils sont les seuls qui peuvent donner ces informations à FMT.
 
-Les objets `FMTOutputNode` contiennent les *output nodes* du modèle linéaire. Ces derniers sont composés de 4 éléments : un masque (pour définir les peuplements considérés par l'*output node*), une action, un yield, et un paramètre qui peut être utilisé pour modifier le yield. Par exemple, un *output node* peut concerner 80% du volume brut récolté par les coupes totales dans tous les peuplements via la mention `? ? ? coupetotale volumebrut * 0.88`. Les *output nodes* sont indiqués dans le fichier `.out` de la formulation Woodstock. Plusieurs *output nodes* peuvent alors être combiné pour donner un seul output.
+Les objets `FMTOutputNode` contiennent les *output nodes* du modèle linéaire. Ces derniers sont composés de 4 éléments : un masque (pour définir les peuplements considérés par l'*output node*), une action, un yield, et un paramètre qui peut être utilisé pour modifier le yield. Par exemple, un *output node* peut concerner 80% du volume brut récolté par les coupes totales dans tous les peuplements via la mention `? ? ? coupetotale volumebrut * 0.88`. Les *output nodes* sont indiqués dans le fichier `.out` de la formulation Woodstock. Plusieurs *output nodes* peuvent alors être combinés pour donner un seul output.
 
 Afin de fournir ces `FMTOutputNode` à FMT, deux méthodes sont disponibles :
-1. Il est possible de créer un nouvel objet `FMTOutputNode` qui contiendra toutes les actions visées par les COS en faisant un agrégat de ces actions. Pour ce faire, il suffit d'indiquer un nom d'agrégat d'action à toutes les actions visées via la fonction `push_aggregate()` associées aux objets `FMTAction`; puis, à fournir ce nom d'agrégats au constructeur de `FMTOutputNode`. Si ces actions concernent tous les peuplements possibles, le constructeur poura alors prendre la forme `FMTOutputNode(Core.FMTmask(("? "*len(themes))[:-1],themes),Agg_name)`, avec `Agg_name` contenant le nom de l'agrégat des actions visées par les COS.
+1. Il est possible de créer un nouvel objet `FMTOutputNode` qui contiendra toutes les actions visées par les COS en faisant un agrégat de ces actions. Pour ce faire, il suffit d'indiquer un nom d'agrégat d'action à toutes les actions visées via la fonction `push_aggregate()` associées aux objets `FMTAction`; puis, à fournir ce nom d'agrégats au constructeur de `FMTOutputNode`. Si ces actions concernent tous les peuplements possibles, le constructeur pourra alors prendre la forme `FMTOutputNode(Core.FMTmask(("? "*len(themes))[:-1],themes),Agg_name)`, avec `Agg_name` contenant le nom de l'agrégat des actions visées par les COS.
 2. Il est aussi possible de récupérer un `FMTOutputNode` qui est contenu dans l'un des `FMTOutput` du modèle directement via la fonction `getnodes()` associée aux objets `FMTOutput`.
 
 Un exemple de la deuxième méthode est montré dans [l'exemple de script](#exemple-de-script) plus bas.
@@ -144,7 +144,7 @@ La création de l'objet contenant la tâche de l'algorithme se fait via la fonct
 - Une chaine de caractères (*string*) qui indique où les fichiers créés par la fonction (qui contiennent des informations sur le calendrier optimisé final) seront copiés
 - Une chaine de caractères (*string*) indiquant le nom de l'output lié au statut ouvert ou fermé des COS (par exemple `youvert`; voir sections précédentes)
 - Un nombre indiquant le nombre maximum d'itérations que le *greedy algorithm* peut réaliser avant de s'arrêter (voir sections précédentes)
-- Un nombre indiquant le temps maximal (en secondes) que le *greedy algorithm* peut prendre avant de s'arrêter; l'algorithme s'arrettera si ce temps ou si le nombre d'itérations maximal est atteint 
+- Un nombre indiquant le temps maximal (en secondes) que le *greedy algorithm* peut prendre avant de s'arrêter; l'algorithme s'arrêtera si ce temps ou si le nombre d'itérations maximal est atteint 
 
 Une fois que l'objet contenant la tâche est créé avec cette fonction, il doit être passé à la fonction `Parallel.FMTTaskHandler()`. Cette fonction peut accepter un second paramètre qui indique le nombre de cœurs du processeur de l'ordinateur que la fonction utilisera pour réaliser les opérations en parallèle. La fonction retournera un objet `FMTTaskHandler`, qui peut ensuite lancer l'algorithme pour de bon à l'aide de la fonction `conccurentRun()` de l'objet.
 
@@ -199,7 +199,7 @@ if __name__ == "__main__":
 				optimizationmodel.setconstraint(constraint)
 		optimizationmodel.setobjective(objective)
 		optimizationmodel.initialsolve()
-		# On récupère les output nodes du modèle nécessaires pour créer un calendrier de COS grace aux actions qu'ils contiennent
+		# On récupère les output nodes du modèle nécessaires pour créer un calendrier de COS grâce aux actions qu'ils contiennent
 		nodeofoutput = None
 		for output in optimizationmodel.getoutputs():
 				if "OSUPREC" == output.getname():
@@ -209,13 +209,13 @@ if __name__ == "__main__":
 		outputsLocation = "./Outputs/outputCalendrier"
 		maximumIterations = 30
 		maximumTime = 1209600 # Temps maximum en seconde; ici, cela correspond à deux semaines.
-        # On créer l'objet qui contient la tâche à lancer avec le greedy algorithm
+        # On crée l'objet qui contient la tâche à lancer avec le greedy algorithm
         maintask = Parallel.FMTopareaschedulertask(optimizationmodel, opeareas, outputsLocation, "YOUVERT", maximumIterations, maximumTime)
         # On met la tâche au sein d'un objet qui gère le lancement des tâches en parallèle dans FMT
         handler = Parallel.FMTtaskhandler(maintask,self.thr)
         # On active l'enregistrement du log de la tâche
         handler.settasklogger()
-        # on lance la tâche du greedy algorithm en parralèle
+        # on lance la tâche du greedy algorithm # On lance la tâche du greedy algorithm en parallèle
         handler.conccurentrun()
 	else:
 		print("FMT needs to be compiled with OSI")
