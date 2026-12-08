@@ -42,7 +42,11 @@ jobs:
 
       - name: Build documentation
         shell: pwsh
-        run: ./UpdateDocs.ps1
+        run: |
+          ./UpdateDocs.ps1
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
 
       - name: Verify generated site
         shell: pwsh
