@@ -61,7 +61,7 @@ graph TD;
   3["Python"];
   4["Cran R"];
   5["Interface"];
-  6["Re-planification"];
+  6["Replanification"];
   7["Base de données"];
   8["BFEC-GCBM"];
   9["Planification"];
