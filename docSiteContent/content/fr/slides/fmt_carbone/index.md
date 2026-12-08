@@ -203,7 +203,7 @@ slides:
   *OUTPUT NEP_Total
   *SOURCE ? ? ? _INVENT NEP
 
-  ;Inventaire de la biomasse aérienne et souterraine en (c)
+  ;Inventaire de la biomasse aérienneérienne et souterraine en (c)
   *OUTPUT Biomasse_Total
   *SOURCE ? ? ? _INVENT AG_Biomass_C + ? ? ? _INVENT BG_Biomass_C
 
