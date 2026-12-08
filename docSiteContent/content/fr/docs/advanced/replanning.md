@@ -57,9 +57,9 @@ Ce modèle va servir à refaire une optimisation de la planification forestière
 
 ### L'exemple d'une itération de replanification
 
-La replanification se fait à l'aide des trois modèles décrits précédemment, en les appelant les un après les autres au sein de chaque période de replanification. Comme l'un des modèles (le modèle stochastique) contient des événements aléatoires, il est cependant possible de refaire tout le processus plusieurs fois afin de prendre en compte la variabilité liée à ces événements aléatoires : c'est ce que l'on appelle une *itération*.
+La replanification se fait à l'aide des trois modèles décrits précédemment, en les appelant les uns après les autres au sein de chaque période de replanification. Comme l'un des modèles (le modèle stochastique) contient des événements aléatoires, il est cependant possible de refaire tout le processus plusieurs fois afin de prendre en compte la variabilité liée à ces événements aléatoires : c'est ce que l'on appelle une *itération*.
 
-Lorsqu'on appelle les modèles les un après les autres, certaines de leur caractéristiques sont passées de l'un à l'autre (inventaire/état du paysage pour la période, ou bien contraintes et planification existante).
+Lorsqu'on appelle les modèles les uns après les autres, certaines de leur caractéristiques sont passées de l'un à l'autre (inventaire/état du paysage pour la période, ou bien contraintes et planification existante).
 
 Au final, une itération de replanification prend la forme suivante :
 
@@ -104,7 +104,7 @@ Notez bien que **tout ce processus ne représente qu'une seule itération de la 
 	- Il simule des perturbations naturelles ou des événements stochastiques.
 - Il peut posséder un horizon de simulation long; mais il ne simule qu'une période à la fois.
 - Son rôle est d'affecter le territoire utilisé par le [modèle tactique](./#le-modèle-tactique), et donc de brouiller les cartes entre le [modèle stratégique](./#le-modèle-stratégique) et le [modèle tactique](./#le-modèle-tactique).
-- Il peut utiliser les nouveaux mots clés [`_RANDOM(output)`](./#_randomoutput) et [`_REPLICATE(output)`](./#_replicateoutput).
+- Il peut utiliser les nouveaux mots-clés [`_RANDOM(output)`](./#_randomoutput) et [`_REPLICATE(output)`](./#_replicateoutput).
 
 {{% callout note %}}
 **Le modèle stochastique n'est pas nécessaire ou obligatoire pour faire de la replanification**. Certaines questions qui peuvent être adressées par la replanification n'ont pas de lien avec des perturbations aléatoires. Par exemple, on peut s'intéresser aux décalages entre un modèle stratégique qui ne prend pas en compte des contraintes à plus petites échelles (e.g. terrain, fluctuations économiques, etc.), et un modèle tactique qui les prend en compte. Dans ce cas-ci, de la stochasticité peut exister dans les solutions du modèle tactique, mais elle ne requiert pas l'utilisation d'un modèle stochastique pour altérer l'inventaire où le paysage forestier entre le modèle stochastique et tactique.
@@ -116,11 +116,11 @@ Notez bien que **tout ce processus ne représente qu'une seule itération de la 
 - Son horizon de planification est de seulement une période.
 	- Car à l'échelle tactique, on ne prend en compte que le court-terme, et non le long-terme.
 - Son état initial est celui de la période actuelle, donné par le [modèle stochastique](./#le-modèle-stochastique).
-- Il peut utiliser les nouveaux mots clés [`_SETFROMGLOBAL(ratio)`](./#_setfromglobalratio) et [`_SETGLOBALSCHEDULE(ratio)`](./#_setglobalscheduleratio).
+- Il peut utiliser les nouveaux mots-clés [`_SETFROMGLOBAL(ratio)`](./#_setfromglobalratio) et [`_SETGLOBALSCHEDULE(ratio)`](./#_setglobalscheduleratio).
 
 ## Les nouveaux mots-clés associés à la replanification
 
-Différents mots clés qui n'existent pas dans la syntaxe Woodstock permettent d'implémenter des va-et-vient d'information entre les différents modèles de la replanification, selon le schéma suivant :
+Différents mots-clés qui n'existent pas dans la syntaxe Woodstock permettent d'implémenter des va-et-vient d'information entre les différents modèles de la replanification, selon le schéma suivant :
 
 {{< figure src="docs/Re-plannification_Mots_clés.png" >}}
 
@@ -144,7 +144,7 @@ Il ne faut pas oublier que le [modèle stratégique](./#le-modèle-stratégique)
 
 Ce mot clé permet de venir changer le terme à droite de l’équation (*Right Hand Side*, ou ***RHS***) d'une contrainte en venant chercher une valeur dans un tableau contenant ces valeurs pour différents réplicas.
 
-En pratique, on peu déposer un fichier `.csv` dans le répertoire du scénario, puis utiliser `_REPLICATE(fichier.csv)` pour que FMT applique une certaine valeur dans ce tableau pour l'itération à laquelle il se trouve.
+En pratique, on peut déposer un fichier `.csv` dans le répertoire du scénario, puis utiliser `_REPLICATE(fichier.csv)` pour que FMT applique une certaine valeur dans ce tableau pour l'itération à laquelle il se trouve.
 
 Par exemple, écrire la chose suivante dans la section des contraintes d'un modèle :
 
@@ -242,7 +242,7 @@ Ce fichier contient différentes colonnes :
 - `Drift` : Ratio d'éloignement entre la solution du [modèle tactique](./#le-modèle-tactique) et celle du [modèle stratégique](./#le-modèle-stratégique) initial.
 
 {{% callout note %}}
-Plus vous ferez d'itérations lors de votre replanification, et plus vos probabilités seront représentatives et stables dans le temps. À l'inverse, un petit nombre d'itérations tendra à produire des estimations très changeantes, et souvent incomplètes.
+Plus vous ferez d'itérations lors de votre replanification, plus vos probabilités seront représentatives et stables dans le temps. À l'inverse, un petit nombre d'itérations tendra à produire des estimations très changeantes, et souvent incomplètes.
 {{% /callout %}}
 
 Pour comprendre les probabilités, il faut d'abord regarder le ratio d'éloignement, la valeur du [modèle stratégique](./#le-modèle-stratégique) initial, puis les probabilités.
