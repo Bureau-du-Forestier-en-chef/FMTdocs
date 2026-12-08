@@ -64,7 +64,7 @@ graph TD;
 
 ---
 
-## Comment on test FMT?
+## Comment teste-t-on FMT ?
 
 <div class=mermaid>
 pie title Les tests de FMT
@@ -75,7 +75,7 @@ pie title Les tests de FMT
   "Spatialisation" : 7.0
   "Machine Learning" : 7.0
   "Presolve" : 3.5
-  "Analyses autre" : 7.0
+  "Autres analyses" : 7.0
 </div>
 
 ---
