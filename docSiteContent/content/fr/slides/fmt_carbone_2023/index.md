@@ -69,15 +69,15 @@ slides:
         Productivité_nette_de_l'écosystème
         }
    }
-   IA_par_pixel --> Entrainement
-   State Entrainement {
+   IA_par_pixel --> Entraînement
+   State Entraînement {
      direction LR
      CPF2328 --> Global
      CPF2328 --> Pessière
      CPF2328 --> Sapinière
      CPF2328 --> Érablière
      }
-   Entrainement --> Validation
+   Entraînement --> Validation
    State Validation {
      direction LR
      Spatial --> 07152
@@ -120,7 +120,7 @@ slides:
        Intrants --> IA
       state Générateur {
        direction LR
-       Calcul_2328 --> Apprentisage
+       Calcul_2328 --> Apprentissage
      }
      State IA {
         Générateur --> Prédiction
