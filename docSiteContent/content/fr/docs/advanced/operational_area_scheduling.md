@@ -141,8 +141,8 @@ La création de l'objet contenant la tâche de l'algorithme se fait via la fonct
 - Le `FMTLpModel` qui contient le modèle linéaire pour lequel on veut faire le calendrier des COS
 - Un objet contenant la liste de COS (voir la [section précédente](#cr%C3%A9ation-des-cos-au-sein-dune-mod%C3%A8le-de-programmation-lin%C3%A9aire-dans-fmt))
 - Le *output node* créé dans la [section précédente](#cr%C3%A9ation-dun-noeud-li%C3%A9s-aux-actions-influenc%C3%A9es-par-le-calendrier-des-cos)
-- Une chaine de caractères (*string*) qui indique où les fichiers créés par la fonction (qui contiennent des informations sur le calendrier optimisé final) seront copiés
-- Une chaine de caractères (*string*) indiquant le nom de l'output lié au statut ouvert ou fermé des COS (par exemple `youvert`; voir sections précédentes)
+- Une chaîne de caractères (*string*) qui indique où les fichiers créés par la fonction (qui contiennent des informations sur le calendrier optimisé final) seront copiés
+- Une chaîne de caractères (*string*) indiquant le nom de l'output lié au statut ouvert ou fermé des COS (par exemple `youvert`; voir sections précédentes)
 - Un nombre indiquant le nombre maximum d'itérations que le *greedy algorithm* peut réaliser avant de s'arrêter (voir sections précédentes)
 - Un nombre indiquant le temps maximal (en secondes) que le *greedy algorithm* peut prendre avant de s'arrêter; l'algorithme s'arrêtera si ce temps ou si le nombre d'itérations maximal est atteint 
 
@@ -187,7 +187,7 @@ if __name__ == "__main__":
 		for attribute in themes[2].getattributes("?"):
 			mask = ["?" for theme in themes]
 			mask[2] = attribute
-			# On créer le COS avec le masque qui sélectionne les peuplements avec les numéros de COS
+			# On crée le COS avec le masque qui sélectionne les peuplements avec les numéros de COS
 			# On utilise un opening time de 2, un return time de 1, une reptition de 4, une green up period de 0, et une starting period de 1.
 			opareas.append(Heuristics.FMToperatingareascheme(Heuristics.FMToperatingarea(Core.FMTmask(mask,themes),0),2,1,4,0,1))
 		# Les lignes suivantes vont trouver une solution initiale au modèle, sans calendrier de COS. Voir bases de FMT.
