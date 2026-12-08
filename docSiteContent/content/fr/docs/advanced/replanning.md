@@ -9,7 +9,7 @@ weight: 1
 
 ## Qu'est-ce que la replanification ?
 
-La replanification est un processus qui consiste à resolutioner un modèle d'optimisation de coupes forestières (comme ceux utilisés dans FMT) pour prendre en compte des éléments qui ne peuvent pas être considérés dans le processus classique de résolution de ces modèles d'optimisation.
+La replanification est un processus qui consiste à résoudre un modèle d'optimisation de coupes forestières (comme ceux utilisés dans FMT) pour prendre en compte des éléments qui ne peuvent pas être considérés dans le processus classique de résolution de ces modèles d'optimisation.
 
 La replanification permet donc de se poser des questions plus complexes; en particulier, elle permet de toucher aux interactions entre les [différents niveaux de la planification hiérarchique](https://www.researchgate.net/profile/Mark-Boyland/publication/228780711_Hierarchical_Planning_in_Forestry/links/02e7e534d86d03937f000000/Hierarchical-Planning-in-Forestry.pdf) en foresterie (stratégique, tactique et opérationnel).
 
@@ -43,7 +43,7 @@ C'est ce modèle qui va représenter ce qui se passe au niveau stratégique, c'e
 
 C'est un modèle de simulation non-spatial (qui fonctionne dans un espace spatialement référencé comme les modèles linéaires, et non pas spatialement explicite).
 
-Il va servir à simuler des actions pseudo-aléatoires avec des cibles de superficies à atteindre. Ces actions peuvent représenter des feux de forêts, des épidémies d'insectes, et bien d'autres encore !
+Il va servir à simuler des actions pseudo-aléatoires avec des cibles de superficies à atteindre. Ces actions peuvent représenter des feux de forêt, des épidémies d'insectes, et bien d'autres encore !
 
 {{% callout note %}}
 Une **simulation pseudo-aléatoire** signifie que les composantes aléatoires de la simulation se basent sur un chiffre déterminé que l'on appelle la "graine" (seed). **Deux simulations pseudo-aléatoires faites avec la même graine auront exactement les mêmes résultats**; mais changer la graine donne des résultats différents et aléatoires. C'est un fonctionnement très pratique pour avoir de l'aléatoire, tout en gardant une certaine stabilité dans les résultats obtenus.
@@ -76,7 +76,7 @@ On peut ainsi voir que pour chaque période,
 - Le modèle **stratégique** est appelé pour faire sa **planification**
 	- La planification du modèle stratégique se fait sur un horizon long; et cet horizon ne change pas à travers les périodes. C'est-à-dire qu'à chaque période, le modèle stratégique va, par exemple, planifier pour les 100 ans à venir; que ce soit 100 ans après la période 1, ou 100 ans après la période 3.
 - Le modèle **stratégique** partage le même inventaire que le modèle **stochastique**, ce dernier est appelé à faire sa **simulation** pour introduire des différences avec l'inventaire qui sera passée au modèle tactique.
- 	- Le modèle stochastique ne va faire cette simulation que pour la période de temps donnéee (contrairement au modèle de planification qui va faire son optimisation en prenant en compte le long terme). C'est parce que le modèle stochastique ne fait que simuler des événements aléatoires, et ne cherche pas à optimiser quoi que ce soit.
+ 	- Le modèle stochastique ne va faire cette simulation que pour la période de temps donnée (contrairement au modèle de planification qui va faire son optimisation en prenant en compte le long terme). C'est parce que le modèle stochastique ne fait que simuler des événements aléatoires, et ne cherche pas à optimiser quoi que ce soit.
 - L'inventaire résultant du modèle **stochastique** va être passé au modèle **tactique**, qui est appelé pour faire sa **replanification**
 	- Le modèle tactique ne va planifier que sur la période donnée; il ne va pas simuler le long-terme comme le modèle stratégique, même s'il essaye de faire une optimisation. Son objectif sera, par exemple, de récolter du bois sans dépasser la quantité de bois récoltée par le modèle stratégique, mais en prenant en compte l'inventaire modifié par les événements aléatoiress du modèle stochastique.
 - L'inventaire résultant du modèle **tactique** est ensuite repassé au modèle **stratégique**, qui va ensuite planifier à nouveau pour la période suivante.
@@ -107,7 +107,7 @@ Notez bien que **tout ce processus ne représente qu'une seule itération de la 
 - Il peut utiliser les nouveaux mots clés [`_RANDOM(output)`](./#_randomoutput) et [`_REPLICATE(output)`](./#_replicateoutput).
 
 {{% callout note %}}
-**Le modèle stochastique n'est pas nécessaire ou obligatoire pour faire de la replanification**. Certaines questions qui peuvent être adressées par la replanification n'ont pas de lien avec des perturbations aléatoires. Par exemple, on peut s'intéresser aux décalages entre un modèle stratégique qui ne prend pas en compte des contraintes à plus petites échelles (e.g. terrain, fluctuations économiques, etc.), et un modèle tactique qui les prend en compte. Dans ce cas-ci, de la stochasticité peut exister dans les solutions du modèles tactique, mais elle ne requière pas l'utilisation d'un modèle stochastique pour altérer l'inventaire où le paysage forestier entre le modèle stochastique et tactique.
+**Le modèle stochastique n'est pas nécessaire ou obligatoire pour faire de la replanification**. Certaines questions qui peuvent être adressées par la replanification n'ont pas de lien avec des perturbations aléatoires. Par exemple, on peut s'intéresser aux décalages entre un modèle stratégique qui ne prend pas en compte des contraintes à plus petites échelles (e.g. terrain, fluctuations économiques, etc.), et un modèle tactique qui les prend en compte. Dans ce cas-ci, de la stochasticité peut exister dans les solutions du modèle tactique, mais elle ne requiert pas l'utilisation d'un modèle stochastique pour altérer l'inventaire où le paysage forestier entre le modèle stochastique et tactique.
 {{% /callout %}}
 
 ### Le modèle tactique
@@ -142,7 +142,7 @@ Il ne faut pas oublier que le [modèle stratégique](./#le-modèle-stratégique)
 
 ### `_REPLICATE(fichier.csv)`
 
-Ce mot clé permet de venir changer le terme à droite de l'équation (*Right Hand Side*, ou ***RHS***) d'une contrainte en venant chercher une valeur dans un tableau contenant ces valeurs pour différents réplicas.
+Ce mot clé permet de venir changer le terme à droite de l’équation (*Right Hand Side*, ou ***RHS***) d'une contrainte en venant chercher une valeur dans un tableau contenant ces valeurs pour différents réplicas.
 
 En pratique, on peu déposer un fichier `.csv` dans le répertoire du scénario, puis utiliser `_REPLICATE(fichier.csv)` pour que FMT applique une certaine valeur dans ce tableau pour l'itération à laquelle il se trouve.
 
@@ -159,7 +159,7 @@ Dans le fichier, les lignes correspondent donc à la période et les colonnes à
 
 ### `_SETFROMLOCAL(ratio)`
 
-Ce mot clé permet au [modèle stratégique](./#le-modèle-stratégique) d'ajuster une de ses contraintes en fonction de la valeur du output correspondant dans le [modèle tactique](./#le-modèle-tactique) utilisé à la période précédente.
+Ce mot clé permet au [modèle stratégique](./#le-modèle-stratégique) d'ajuster une de ses contraintes en fonction de la valeur de l’output correspondant dans le [modèle tactique](./#le-modèle-tactique) utilisé à la période précédente.
 
 Avec cette contrainte, on précise un ratio qui peut augmenter ou diminuer la valeur prise du [modèle tactique](./#le-modèle-tactique). Par exemple, un ratio de `1.0` donnera exactement la valeur du [modèle tactique](./#le-modèle-tactique); un ratio de `2.0` va la multiplier par deux, et un ratio de `0.5` la divisera par deux.
 
@@ -169,7 +169,7 @@ Si on écrit la chose suivante dans la section des contraintes d'un [modèle str
 VOLUMEREC <= 0 1.._LENGTH _SETFROMLOCAL(1)
 ```
 
-on se trouve à remplacer systématiquement le chiffre "0" du ***RHS*** par la valeur du output VOLUMEREC de la période de replanification précédente du [modèle tactique](./#le-modèle-tactique). 
+on se trouve à remplacer systématiquement le chiffre "0" du ***RHS*** par la valeur de l’output VOLUMEREC de la période de replanification précédente du [modèle tactique](./#le-modèle-tactique). 
 
 ### `_RANDOM(output)`
 
@@ -200,7 +200,7 @@ Si on écrit la chose suivante dans la section des contraintes d'un [modèle tac
 VOLUMEREC <= 0 1.._LENGTH _SETFROMGLOBAL(1)
 ```
 
-on remplace systématiquement le chiffre "0" du ***RHS*** par la valeur du output VOLUMEREC du [modèle stratégique](./#le-modèle-stratégique) pour la période de replanification en cours. 
+on remplace systématiquement le chiffre "0" du ***RHS*** par la valeur de l’output VOLUMEREC du [modèle stratégique](./#le-modèle-stratégique) pour la période de replanification en cours. 
 
 ### `_SETGLOBALSCHEDULE(ratio)`
 
@@ -221,7 +221,7 @@ Ces fichiers contiennent des valeurs liées aux outputs dans les différents mod
 
 Ils contiennent différentes colonnes :
 
-- `Iteration` : Indique le numéro de l'itération qui est fait pour prendre en compte de la stochasticité. L'itération "0" concerne le modèle stratégique "de base", qui est résolu au tout début du processus de replanification.
+- `Iteration` : Indique le numéro de l'itération qui est effectuée pour prendre en compte de la stochasticité. L'itération "0" concerne le modèle stratégique "de base", qui est résolu au tout début du processus de replanification.
 - `Period` : Indique la période de replanification qui concerne la valeur de l'output.
 - `Output` : Nom de l'output considéré.
 - `Value` : Valeur du output considéré.
@@ -242,7 +242,7 @@ Ce fichier contient différentes colonnes :
 - `Drift` : Ratio d'éloignement entre la solution du [modèle tactique](./#le-modèle-tactique) et celle du [modèle stratégique](./#le-modèle-stratégique) initial.
 
 {{% callout note %}}
-Plus vous ferez d'itérations lors de votre replanification, et plus vos probabilités seront représentatives et stables dans le temps. À l'inverse, un petit nombre d'itérations tendra à résulter ou des estimations très changeantes, et souvent incomplètes.
+Plus vous ferez d'itérations lors de votre replanification, et plus vos probabilités seront représentatives et stables dans le temps. À l'inverse, un petit nombre d'itérations tendra à produire des estimations très changeantes, et souvent incomplètes.
 {{% /callout %}}
 
 Pour comprendre les probabilités, il faut d'abord regarder le ratio d'éloignement, la valeur du [modèle stratégique](./#le-modèle-stratégique) initial, puis les probabilités.
