@@ -161,7 +161,7 @@ Cette commande indique au script créé dans la première partie que nous voulon
 - Faire 10 itérations
 - Solutionner le modèle stratégique sur 20 périodes
 - Faire la replannification sur 20 périodes
-- Utiliser 2 coeurs de CPU pour faire des itérations en parallèle
+- Utiliser 2 cœurs de CPU pour faire des itérations en parallèle
 
 Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX1`.
 
