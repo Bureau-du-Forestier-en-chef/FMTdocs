@@ -18,7 +18,7 @@ Voici quelques **exemples de questions auxquelles la replanification permet de r
 - Des questions liées aux effets des perturbations naturelles (feux, tordeuse des bourgeons de l'épinette, etc.)
 	- *Quel est l'effet des feux à long terme sur les niveaux de récolte déterminés par le niveau stratégique ?*
 	- *Quel est l'effet d'un changement de régime d'une perturbation stochastique (aléatoire) sur les niveaux de récolte déterminés par le niveau stratégique ?*
-- Des questions liés aux incohérences entre ce qui est prévu au niveau stratégique (à grande échelle), et la réalité du terrain (à petite échelle) : [c'est la notion de *drift* entre les différents niveaux de l'aménagement hiérarchique](https://www.researchgate.net/publication/235754092_On_Risk_of_Systematic_Drift_Under_Incoherent_Hierarchical_Forest_Management_Planning)
+- Des questions liées aux incohérences entre ce qui est prévu au niveau stratégique (à grande échelle), et la réalité du terrain (à petite échelle) : [c'est la notion de *drift* entre les différents niveaux de l'aménagement hiérarchique](https://www.researchgate.net/publication/235754092_On_Risk_of_Systematic_Drift_Under_Incoherent_Hierarchical_Forest_Management_Planning)
 	- *Est-ce que les objectifs sont toujours atteints en prenant en compte des problématiques et des contraintes plus précises au niveau tactique ?*
 - Des questions liées aux interactions entre les niveaux stratégique et tactique
 	- *Quel est l'effet de communiquer (ou non) certaines informations au modèle tactique ou stratégique ? Qu'est-ce qui change ? Qu'est-ce qui ne change pas ?*
@@ -29,7 +29,7 @@ Voici quelques **exemples de questions auxquelles la replanification permet de r
 
 Lorsqu'on utilise FMT, la replanification spatialement référencée se fait en pratique à l'aide de trois modèles de FMT.
 
-Ces trois modèles représentent trois scénarios appliqués à un même paysage initial(mêmes sections `AREA`, `CONSTANTS`, `LANDSCAPE`, `OUTPUTS`). Cependant, ces scénarios peuvent avoir des éléments différents les uns des autres (sections `ACTIONS`, `TRANSITIONS`, `YIELDS` et `OPTIMIZE` différentes).
+Ces trois modèles représentent trois scénarios appliqués à un même paysage initial (mêmes sections `AREA`, `CONSTANTS`, `LANDSCAPE`, `OUTPUTS`). Cependant, ces scénarios peuvent avoir des éléments différents les uns des autres (sections `ACTIONS`, `TRANSITIONS`, `YIELDS` et `OPTIMIZE` différentes).
 
 Ces trois modèles sont :
 
@@ -76,9 +76,9 @@ On peut ainsi voir que pour chaque période,
 - Le modèle **stratégique** est appelé pour faire sa **planification**
 	- La planification du modèle stratégique se fait sur un horizon long; et cet horizon ne change pas à travers les périodes. C'est-à-dire qu'à chaque période, le modèle stratégique va, par exemple, planifier pour les 100 ans à venir; que ce soit 100 ans après la période 1, ou 100 ans après la période 3.
 - Le modèle **stratégique** partage le même inventaire que le modèle **stochastique**, ce dernier est appelé à faire sa **simulation** pour introduire des différences avec l'inventaire qui sera passée au modèle tactique.
- 	- Le modèle stochastique ne va faire cette simulation que pour la période de temps donnée (contrairement au modèle de planification qui va faire son optimisation en prenant en compte le long terme). C'est parce que le modèle stochastique ne fait que simuler des événements aléatoires, et ne cherche pas à optimiser quoi que ce soit.
+ 	- Le modèle stochastique ne va faire cette simulation que pour la période de temps donnéee (contrairement au modèle de planification qui va faire son optimisation en prenant en compte le long terme). C'est parce que le modèle stochastique ne fait que simuler des événements aléatoires, et ne cherche pas à optimiser quoi que ce soit.
 - L'inventaire résultant du modèle **stochastique** va être passé au modèle **tactique**, qui est appelé pour faire sa **replanification**
-	- Le modèle tactique ne va planifier que sur la période donnée; il ne va pas simuler le long-terme comme le modèle stratégique, même s'il essaye de faire une optimisation. Son objectif sera, par exemple, de récolter du bois sans dépasser la quantité de bois récoltée par le modèle stratégique, mais en prenant en compte l'inventaire modifié par les événements aléatoires du modèle stochastique.
+	- Le modèle tactique ne va planifier que sur la période donnée; il ne va pas simuler le long-terme comme le modèle stratégique, même s'il essaye de faire une optimisation. Son objectif sera, par exemple, de récolter du bois sans dépasser la quantité de bois récoltée par le modèle stratégique, mais en prenant en compte l'inventaire modifié par les événements aléatoiress du modèle stochastique.
 - L'inventaire résultant du modèle **tactique** est ensuite repassé au modèle **stratégique**, qui va ensuite planifier à nouveau pour la période suivante.
 
 On peut ainsi voir deux vas-et-viens entre les modèles :
