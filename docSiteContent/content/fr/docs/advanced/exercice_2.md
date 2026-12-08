@@ -138,7 +138,7 @@ Après avoir téléchargé les fichiers d'exemples de FMT (voir plus haut), ouvr
 
 Ce scénario `Globalex1` est un scénario que nous utiliserons comme [modèle stratégique ou modèle global](../replanning#le-modèle-stratégique).
 
-**Prenez le temps d'observer le contenu de ses fichiers**; en particulier, jetez un oeil à ses actions, ses objectifs et ses contraintes.
+**Prenez le temps d'observer le contenu de ses fichiers**; en particulier, jetez un œil à ses actions, ses objectifs et ses contraintes.
 
 **Faites de même avec le modèle `Localex1`**, que nous utiliserons comme [modèle tactique ou modèle local](../replanning#le-modèle-tactique).
 
@@ -163,7 +163,7 @@ Cette commande indique au script créé dans la première partie que nous voulon
 - Faire la replannification sur 20 périodes
 - Utiliser 2 cœurs de CPU pour faire des itérations en parallèle
 
-Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX1`.
+Une fois que la commande s'est exécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX1`.
 
 **Avec une tolérance à la rupture de stock de 5%, quelle est la probabilité de maintenir `OVOLREC` jusqu’à la période 10 dans le modèle tactique ?**
 
@@ -217,7 +217,7 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex2` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex2 -tac Localex1 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT -fol replanning_EX2 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX2`.
+Une fois que la commande s'est exécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX2`.
 
 **Avec une tolérance à la rupture de stock de 5%, quelle est la probabilité de maintenir `OVOLREC` jusqu’à la période 10 dans le modèle tactique ?**
 
@@ -264,7 +264,7 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex1` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex1 -tac Localex3 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT -fol replanning_EX3 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX3`.
+Une fois que la commande s'est exécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX3`.
 
 **Avec une tolérance à la rupture de stock de 5%, quelle est la probabilité de maintenir `OVOLREC` jusqu’à la période 10 dans le modèle tactique ?**
 
@@ -315,7 +315,7 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex1` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex1 -tac Localex4 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT,OVOLRECPEUPLEMENT1,OVOLRECPEUPLEMENT2 -fol replanning_EX4 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, **rendez vous dans le fichier `Localex4.csv` du dossier `replanning_EX4`, et observez les résultats des outputs `OVOLRECPEUPLEMENT1` et `OVOLRECPEUPLEMENT2`**. En particulier, vous pouvez creer une table pivot dans un logiciel comme Microsoft Excel afin d'obtenir un graphe montrant l'évolution de ces mesures à travers les périodes de temps, avec une courbe pour chacune des itérations.
+Une fois que la commande s'est exécutée, **rendez-vous dans le fichier `Localex4.csv` du dossier `replanning_EX4`, et observez les résultats des outputs `OVOLRECPEUPLEMENT1` et `OVOLRECPEUPLEMENT2`**. En particulier, vous pouvez créer un tableau croisé dynamique dans un logiciel comme Microsoft Excel afin d'obtenir un graphe montrant l'évolution de ces mesures à travers les périodes de temps, avec une courbe pour chacune des itérations.
 
 En même temps, ouvrez les fichiers `PEUPLEMENT1.csv` et `PEUPLEMENT2.csv`, et observez leur contenu. Chaque colonne correspond à des valeurs que le modèle tactique devait suivre pour une itération, avec chaque ligne contenant une valeur pour une période donnée.
 
@@ -370,7 +370,7 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex1` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex1 -tac Localex5 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT -fol replanning_EX5 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, **comparez l'évolution de l'output du niveau de plantations `OSUPPL` dans le modèle tactique `Localex1` (dans le dossier `replanning_EX1` créé à la question 1) à l'évolution de `OSUPPL` dans le modèle tactique `Localex5` (dans le dossier `replanning_EX5`)**. Comme précédemment, vous pouvez utiliser une table pivot dans un logiciel comme Microsoft Excel afin d'obtenir un graphe montrant l'évolution de ces mesures à travers les périodes de temps, avec une courbe pour chacune des itérations.
+Une fois que la commande s'est exécutée, **comparez l'évolution de l'output du niveau de plantations `OSUPPL` dans le modèle tactique `Localex1` (dans le dossier `replanning_EX1` créé à la question 1) à l'évolution de `OSUPPL` dans le modèle tactique `Localex5` (dans le dossier `replanning_EX5`)**. Comme précédemment, vous pouvez utiliser une table pivot dans un logiciel comme Microsoft Excel afin d'obtenir un graphe montrant l'évolution de ces mesures à travers les périodes de temps, avec une courbe pour chacune des itérations.
 
 **Quelles différences observez-vous entre `Localex1` et `Localex5` ? ?**
 
@@ -392,7 +392,7 @@ Ainsi, il semble que le fait d'ignorer les contraintes concernant `OSUPPL` a bie
 
 À présent, dupliquez le dossier `Localex1` et renommez-le `Localex6` (supprimez le dossier existant s'il existe déjà).
 
-**Modifiez ensuite le fichier `TWD_land.opt` de `Localex6` afin de forcer ce modèle tactique à réaliser de 100% du niveau de récolte (`OVOLREC`) du modèle stratégique, avec une variabilité de 1% autorisée pour le dépassement de la valeur (donc au moins 100%, et au plus 101%) avec le mot clé [`_SETFROMGLOBAL(poids)`](../replanning/#_setfromglobalratio)**.
+**Modifiez ensuite le fichier `TWD_land.opt` de `Localex6` afin de forcer ce modèle tactique à réaliser 100 % du niveau de récolte (`OVOLREC`) du modèle stratégique, avec une variabilité de 1% autorisée pour le dépassement de la valeur (donc au moins 100%, et au plus 101%) avec le mot clé [`_SETFROMGLOBAL(poids)`](../replanning/#_setfromglobalratio)**.
 
 {{< spoiler text="Révéler la correction" >}}
 Le contenu de `TWD_land.opt` du scénario `Localex6` doit alors être :
@@ -425,7 +425,7 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex1` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex1 -tac Localex6 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT -fol replanning_EX6 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX6`.
+Une fois que la commande s'est exécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX6`.
 
 **Comparez à présent la probabilité de maintenir une récolte similaire à l'exercice 1 (avec `Localex1`) en regardant le contenu de `outputsdrift.csv` dans `replanning_EX1` et `replanning_EX6`.**
 
@@ -473,7 +473,7 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex7` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex7 -tac Localex1 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT -fol replanning_EX7 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX7`.
+Une fois que la commande s'est exécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX7`.
 
 **Observez à présent comment se compare le maintient du niveau des plantations (output `OSSUPL`) entre ceux de la question 1, et ceux de cette replannification en regardant les fichiers `outputsdrift.csv` de `replanning_EX1` et `replanning_EX7`**.
 
