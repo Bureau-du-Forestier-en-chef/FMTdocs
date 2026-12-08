@@ -24,7 +24,7 @@ jobs:
       - name: Set up Go for Hugo modules
         uses: actions/setup-go@v5
         with:
-          go-version-file: docSiteContent/go.mod
+          go-version: "1.22.x"
           cache-dependency-path: docSiteContent/go.sum
 
       - name: Set up Hugo
