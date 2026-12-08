@@ -48,7 +48,7 @@ Essayez alors de créer en langage Python le script suivant :
 	- `-rep` qui indique le nombre d'itérations à faire
 	- `-len` qui indique le nombre de périodes du modèle stratégique
 	- `-rel` qui indique le nombre de périodes sur lesquelles la replanification va se faire
-	- `-thr` qui indique le nombre de coeurs de CPU à utiliser pour faire des itérations en parralèle
+	- `-thr` qui indique le nombre de cœurs de CPU à utiliser pour faire des itérations en parallèle
 
 Ensuite, le script devra :
 
@@ -62,8 +62,8 @@ Ensuite, le script devra :
 - Créer le modèle tactique en utilisant le nom de scénario fournis par `-tac`
 	- Faire en sorte que le modèle tactique se fasse sur la durée de une période
 	- Faire en sorte que le modèle global utilise le nombre de threads indiqués par `-thr` pour la résolution en parallèle
-- Ajouter les outputs selectionnés par l'argument `-out` dans une liste depuis les outputs des modèles
-- Préparer la tâche de replanning par le biais de la fonction `Parallel.FMTreplanningtask()` en fournissant à la fonction :
+- Ajouter les outputs sélectionnés par l'argument `-out` dans une liste depuis les outputs des modèles
+- Préparer la tâche de replanification par le biais de la fonction `Parallel.FMTreplanningtask()` en fournissant à la fonction :
 	- Le modèle stratégique
 	- Le modèle stochastique
 	- Le modèle tactique
@@ -71,7 +71,7 @@ Ensuite, le script devra :
 	- Le dossier où les outputs seront mis
 	- Le format des outputs (ici, `.csv`)
 	- [Tous les autres arguments nécéssaires à la fonction](../../../../doxygen/html/classParallel_1_1FMTReplanningTask.html)
-- Lancer la tâche de replanning par le biais de la fonction `Parallel.FMTTaskHandler()`
+- Lancer la tâche de replanification par le biais de la fonction `Parallel.FMTTaskHandler()`
 
 Lorsque vous avez terminé, ou si vous êtes bloqué.e, **vous pouvez afficher la correction de cet exercice pour du code Python en cliquant sur le bouton "Révéler la correction" ci-dessous**.
 
@@ -95,7 +95,7 @@ if __name__ == "__main__":
     ap.add_argument("-fol", "--folder", required=True,help="Dossier de sortie")
     ap.add_argument("-rep", "--replicates", required=True,help="Nombre de replicas")
     ap.add_argument("-len", "--strategiclength", required=True,help="Nombre de periode du strategique")
-    ap.add_argument("-rel", "--replanninglength", required=True,help="Nombre de periode de re-plannification")
+    ap.add_argument("-rel", "--replanninglength", required=True,help="Nombre de périodes de replanification")
     ap.add_argument("-thr", "--threads", required=True,help="Nombre de threads")
     ap.add_argument("-com","--compresstime", nargs="+",help="Compress time sous la forme 20,5 40,8")
     args = vars(ap.parse_args())
@@ -221,12 +221,12 @@ Une fois que la commande s'est éxécutée, regardez les sorties présentes dans
 
 **Avec une tolérance à la rupture de stock de 5%, quelle est la probabilité de maintenir `OVOLREC` jusqu’à la période 10 dans le modèle tactique ?**
 
-**Y-as-t-il un gain vis-à-vis de la question 1 ?**
+**Y a-t-il un gain vis-à-vis de la question 1 ?**
 
 {{< spoiler text="Révéler la correction" >}}
 En regardant les résultats de `outputsdrift.csv`, on peut voir que `OVOLREC` garde une probabilité de `1` de ne pas diminuer de plus de 5% tout du long des 20 périodes. Ainsi, il y a une probabilité maximale que `OVOLREC` se maintiennent au-dessus de 5% de baisse dans le modèle tactique `Localex1`, lorsque l'on utilise le modèle stratégique `Globalex2`.
 
-On a donc un gain clair vis-à-vis de la question 1, pour laquelle `OVOLREC` ne pouvait pas se maintenir au-dessus d'une baisse de 5% à partir de la 7ième période. Cela est surement dû au fait que l'on a forcé `Globalex2` à ne pas récolter trop, ce qui a rendu le fait de maintenir ce niveau dans `Localex1` plus facile.
+On a donc un gain clair vis-à-vis de la question 1, pour laquelle `OVOLREC` ne pouvait pas se maintenir au-dessus d'une baisse de 5% à partir de la 7e période. Cela est sûrement dû au fait que l'on a forcé `Globalex2` à ne pas récolter trop, ce qui a rendu le fait de maintenir ce niveau dans `Localex1` plus facile.
 {{< /spoiler >}}
 
 ### Question 3
@@ -268,7 +268,7 @@ Une fois que la commande s'est éxécutée, regardez les sorties présentes dans
 
 **Avec une tolérance à la rupture de stock de 5%, quelle est la probabilité de maintenir `OVOLREC` jusqu’à la période 10 dans le modèle tactique ?**
 
-**Y-as-t-il un gain vis-à-vis de la question 1 ?**
+**Y a-t-il un gain vis-à-vis de la question 1 ?**
 
 {{< spoiler text="Révéler la correction" >}}
 En regardant les résultats de `outputsdrift.csv` dans `Examples/Python/replanning/replanning_EX3`, on peut voir que `OVOLREC` a une probabilité de `1` de ne pas diminuer de plus de 5% par rapport au modèle stratégique à la période 8; mais que cette probabilité passe à `0` à partir de la période 9, et reste à `0` pendant toutes les autres périodes. Ainsi, il est certain que `OVOLREC` ne se maintiendra pas au-dessus d'une baisse de 5% jusqu'a la période 10.
@@ -381,11 +381,11 @@ On peut voir que le modèle tactique `Localex1` arrive à soutenir le niveau de 
 {{< figure src="docs/grapheExercice2_replanning_Exercice5.png" >}}
 
 
-En comparaison, dans `Localex5`, on peut voir que le niveau de `OSUPPL` est beaucoup plus variable et instable. Il atteind rapidement des valeurs de 0, à cause du fait que les contraintes du modèle le concernant sont ignorées après la période 2, comme montré sur ce graphe :
+En comparaison, dans `Localex5`, on peut voir que le niveau de `OSUPPL` est beaucoup plus variable et instable. Il atteint rapidement des valeurs de 0, à cause du fait que les contraintes du modèle le concernant sont ignorées après la période 2, comme montré sur ce graphe :
 
 {{< figure src="docs/grapheExercice2_replanning_Exercice5-2.png" >}}
 
-Ainsi, il semble que le fait d'ignorer les contraintes concernant `OSUPPL` à bien fonctionné.
+Ainsi, il semble que le fait d'ignorer les contraintes concernant `OSUPPL` a bien fonctionné.
 {{< /spoiler >}}
 
 ### Question 6
