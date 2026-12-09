@@ -76,7 +76,7 @@ jobs:
           # The official Linux binary distribution must be installed with its Makefile.
           sudo make -C "$(dirname "$doxygen_makefile")" install
           command -v doxygen
-          doxygen_version="$(doxygen --version)"
+          doxygen_version="$(doxygen -v)"
           test "$doxygen_version" = "1.9.6"
           graphviz_version="$(dot -V 2>&1)"
           echo "Using Doxygen $doxygen_version and Graphviz $graphviz_version"
