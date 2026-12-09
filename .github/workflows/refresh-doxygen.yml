@@ -1,0 +1,246 @@
+name: Refresh FMT Doxygen documentation
+
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fmt-doxygen-refresh
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Generate Doxygen and Hugo documentation
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      should_refresh: ${{ steps.discover.outputs.should_refresh }}
+      fmt_tag: ${{ steps.discover.outputs.fmt_tag }}
+      fmt_commit: ${{ steps.discover.outputs.fmt_commit }}
+    steps:
+      - name: Check out FMTdocs
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python for version discovery tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test FMT version discovery
+        run: python -m unittest discover -s .github/scripts -p "test_*.py" -v
+
+      - name: Discover latest stable FMT tag
+        id: discover
+        run: python .github/scripts/discover_fmt_version.py
+
+      - name: Check out FMT at the selected stable tag
+        if: steps.discover.outputs.should_refresh == 'true'
+        env:
+          FMT_TAG: ${{ steps.discover.outputs.fmt_tag }}
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch "$FMT_TAG" \\
+            https://github.com/Bureau-du-Forestier-en-chef/FMT.git FMT
+
+      - name: Install Doxygen 1.9.6 and Graphviz
+        if: steps.discover.outputs.should_refresh == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes graphviz
+
+          archive="$RUNNER_TEMP/doxygen-1.9.6.linux.bin.tar.gz"
+          curl --fail --location --retry 3 --retry-delay 2 \\
+            https://sourceforge.net/projects/doxygen/files/rel-1.9.6/doxygen-1.9.6.linux.bin.tar.gz/download \\
+            --output "$archive"
+          echo "8354583f86416586d35397c8ee7e719f5aa5804140af83cf7ba39a8c5076bdb8  $archive" \\
+            | sha256sum --check
+          tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP"
+
+          doxygen_bin="$(find "$RUNNER_TEMP" -type f -path '*/bin/doxygen' -print -quit)"
+          if [[ -z "$doxygen_bin" ]]; then
+            echo "Could not find the Doxygen binary in the official 1.9.6 archive." >&2
+            exit 1
+          fi
+          chmod +x "$doxygen_bin"
+          echo "$(dirname "$doxygen_bin")" >> "$GITHUB_PATH"
+          doxygen_version="$("$doxygen_bin" --version)"
+          test "$doxygen_version" = "1.9.6"
+          graphviz_version="$(dot -V 2>&1)"
+          echo "Using Doxygen $doxygen_version and Graphviz $graphviz_version"
+
+      - name: Validate FMT tag, commit, and Doxygen project version
+        if: steps.discover.outputs.should_refresh == 'true'
+        env:
+          FMT_TAG: ${{ steps.discover.outputs.fmt_tag }}
+          FMT_COMMIT: ${{ steps.discover.outputs.fmt_commit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          checked_out_commit="$(git -C FMT rev-parse HEAD)"
+          if [[ "$checked_out_commit" != "$FMT_COMMIT" ]]; then
+            echo "FMT tag resolved to $FMT_COMMIT, but checkout produced $checked_out_commit." >&2
+            exit 1
+          fi
+
+          config="FMT/Documentation/FMTdoxygenconfig"
+          project_number="$(awk -F= '$1 ~ /^[[:space:]]*PROJECT_NUMBER[[:space:]]*$/ { gsub(/[[:space:]\"]/, "", $2); print $2; exit }' "$config")"
+          expected_number="${FMT_TAG#v}"
+          if [[ "$project_number" != "$expected_number" ]]; then
+            echo "FMT tag $FMT_TAG expects PROJECT_NUMBER=$expected_number, got '$project_number'." >&2
+            exit 1
+          fi
+
+          echo "FMT tag: $FMT_TAG"
+          echo "FMT source commit: $checked_out_commit"
+          echo "Doxygen PROJECT_NUMBER: $project_number"
+
+      - name: Generate Doxygen HTML
+        if: steps.discover.outputs.should_refresh == 'true'
+        working-directory: FMT/Documentation
+        run: |
+          set -euo pipefail
+          doxygen FMTdoxygenconfig
+          test -s html/index.html
+          grep --fixed-strings --quiet 'Doxygen 1.9.6' html/index.html
+
+      - name: Replace Doxygen static files and write version marker
+        if: steps.discover.outputs.should_refresh == 'true'
+        env:
+          FMT_TAG: ${{ steps.discover.outputs.fmt_tag }}
+          FMT_COMMIT: ${{ steps.discover.outputs.fmt_commit }}
+        run: |
+          set -euo pipefail
+          rm -rf docSiteContent/static/doxygen/html
+          mkdir -p docSiteContent/static/doxygen/html
+          cp --archive FMT/Documentation/html/. docSiteContent/static/doxygen/html/
+          printf 'tag=%s\\ncommit=%s\\n' "$FMT_TAG" "$FMT_COMMIT" \\
+            > docSiteContent/static/doxygen/FMT_VERSION
+
+      - name: Set up Go for Hugo modules
+        if: steps.discover.outputs.should_refresh == 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22.x"
+          cache-dependency-path: docSiteContent/go.sum
+
+      - name: Set up Hugo Extended 0.111.0
+        if: steps.discover.outputs.should_refresh == 'true'
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.111.0"
+          extended: true
+
+      - name: Build and verify the complete Hugo site
+        if: steps.discover.outputs.should_refresh == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          hugo_version="$(hugo version)"
+          echo "$hugo_version"
+          [[ "$hugo_version" == *"v0.111.0"* ]]
+          [[ "${hugo_version,,}" == *"extended"* ]]
+          go version
+
+          # Match UpdateDocs.ps1 exactly and do not retain stale files from the previous build.
+          rm -rf docs
+          hugo -s docSiteContent -d ../docs
+
+          test -s docs/index.html
+          test -s docs/en/index.html
+          test -s docs/fr/index.html
+          test -s docs/doxygen/html/index.html
+          grep --fixed-strings --quiet 'Doxygen 1.9.6' docs/doxygen/html/index.html
+          cmp docSiteContent/static/doxygen/FMT_VERSION docs/doxygen/FMT_VERSION
+          diff --recursive --brief docSiteContent/static/doxygen/html docs/doxygen/html
+          git diff --exit-code -- docSiteContent/go.mod docSiteContent/go.sum
+
+          echo "Hugo version: $hugo_version"
+          echo "Doxygen HTML files: $(find docSiteContent/static/doxygen/html -type f | wc -l)"
+          echo "Generated site entry point: $(realpath docs/index.html)"
+
+      - name: Upload regenerated documentation
+        if: steps.discover.outputs.should_refresh == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-fmt-documentation
+          path: |
+            docs/
+            docSiteContent/static/doxygen/html/
+            docSiteContent/static/doxygen/FMT_VERSION
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    name: Commit and deploy refreshed documentation
+    runs-on: ubuntu-latest
+    needs: build
+    if: >-
+      needs.build.outputs.should_refresh == 'true' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the production branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Download regenerated documentation
+        uses: actions/download-artifact@v4
+        with:
+          name: generated-fmt-documentation
+          path: generated
+
+      - name: Update tracked generated files
+        env:
+          FMT_TAG: ${{ needs.build.outputs.fmt_tag }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf docSiteContent/static/doxygen/html docs
+          mkdir -p docSiteContent/static/doxygen/html docs
+          cp --archive generated/docSiteContent/static/doxygen/html/. \\
+            docSiteContent/static/doxygen/html/
+          cp generated/docSiteContent/static/doxygen/FMT_VERSION \\
+            docSiteContent/static/doxygen/FMT_VERSION
+          cp --archive generated/docs/. docs/
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs docSiteContent/static/doxygen/html docSiteContent/static/doxygen/FMT_VERSION
+          if git diff --cached --quiet; then
+            echo "Generated documentation is already identical; no commit is required."
+          else
+            git commit --message "docs: refresh Doxygen for ${FMT_TAG}"
+            git push origin "HEAD:${DEFAULT_BRANCH}"
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site to GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
