@@ -5,29 +5,29 @@ from discover_fmt_version import newest_stable_tag, should_refresh, version_tupl
 
 class VersionDiscoveryTests(unittest.TestCase):
     def test_uses_numeric_semantic_version_order(self):
-        output = "\\n".join(
+        output = "\n".join(
             [
-                f"{'a' * 40}\\trefs/tags/v1.9.0",
-                f"{'b' * 40}\\trefs/tags/v1.10.0",
-                f"{'c' * 40}\\trefs/tags/v1.11.0-rc.1",
+                f"{'a' * 40}\trefs/tags/v1.9.0",
+                f"{'b' * 40}\trefs/tags/v1.10.0",
+                f"{'c' * 40}\trefs/tags/v1.11.0-rc.1",
             ]
         )
         self.assertEqual(newest_stable_tag(output), ("v1.10.0", "b" * 40))
 
     def test_uses_peeled_commit_for_annotated_tag(self):
-        output = "\\n".join(
+        output = "\n".join(
             [
-                f"{'a' * 40}\\trefs/tags/v2.0.0",
-                f"{'b' * 40}\\trefs/tags/v2.0.0^{{}}",
+                f"{'a' * 40}\trefs/tags/v2.0.0",
+                f"{'b' * 40}\trefs/tags/v2.0.0^{{}}",
             ]
         )
         self.assertEqual(newest_stable_tag(output), ("v2.0.0", "b" * 40))
 
     def test_ignores_prereleases_and_non_version_tags(self):
-        output = "\\n".join(
+        output = "\n".join(
             [
-                f"{'a' * 40}\\trefs/tags/v1.5.0-rc.1",
-                f"{'b' * 40}\\trefs/tags/release-2.0",
+                f"{'a' * 40}\trefs/tags/v1.5.0-rc.1",
+                f"{'b' * 40}\trefs/tags/release-2.0",
             ]
         )
         with self.assertRaises(RuntimeError):
