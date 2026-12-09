@@ -1,6 +1,12 @@
 name: Refresh FMT Doxygen documentation
 
 on:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - "docs/**"
+      - "docSiteContent/static/doxygen/**"
   schedule:
     - cron: "37 5 * * *"
   workflow_dispatch:
