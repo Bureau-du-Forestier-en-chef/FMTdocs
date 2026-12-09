@@ -64,16 +64,19 @@ jobs:
             --output "$archive"
           echo "8354583f86416586d35397c8ee7e719f5aa5804140af83cf7ba39a8c5076bdb8  $archive" \
             | sha256sum --check
-          tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP"
 
-          doxygen_bin="$(find "$RUNNER_TEMP" -type f -path '*/bin/doxygen' -print -quit)"
-          if [[ -z "$doxygen_bin" ]]; then
-            echo "Could not find the Doxygen binary in the official 1.9.6 archive." >&2
+          tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP"
+          doxygen_makefile="$(find "$RUNNER_TEMP" -mindepth 2 -maxdepth 3 -type f -name Makefile -print -quit)"
+          if [[ -z "$doxygen_makefile" ]]; then
+            echo "The Doxygen 1.9.6 archive did not contain its installation Makefile." >&2
+            tar --list --gzip --file "$archive" | head -n 20 >&2
             exit 1
           fi
-          chmod +x "$doxygen_bin"
-          echo "$(dirname "$doxygen_bin")" >> "$GITHUB_PATH"
-          doxygen_version="$("$doxygen_bin" --version)"
+
+          # The official Linux binary distribution must be installed with its Makefile.
+          sudo make -C "$(dirname "$doxygen_makefile")" install
+          command -v doxygen
+          doxygen_version="$(doxygen --version)"
           test "$doxygen_version" = "1.9.6"
           graphviz_version="$(dot -V 2>&1)"
           echo "Using Doxygen $doxygen_version and Graphviz $graphviz_version"
