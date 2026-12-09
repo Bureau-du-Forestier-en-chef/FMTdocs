@@ -46,7 +46,7 @@ jobs:
           FMT_TAG: ${{ steps.discover.outputs.fmt_tag }}
         run: |
           set -euo pipefail
-          git clone --quiet --depth 1 --branch "$FMT_TAG" \\
+          git clone --quiet --depth 1 --branch "$FMT_TAG" \
             https://github.com/Bureau-du-Forestier-en-chef/FMT.git FMT
 
       - name: Install Doxygen 1.9.6 and Graphviz
@@ -58,10 +58,10 @@ jobs:
           sudo apt-get install --yes graphviz
 
           archive="$RUNNER_TEMP/doxygen-1.9.6.linux.bin.tar.gz"
-          curl --fail --location --retry 3 --retry-delay 2 \\
-            https://sourceforge.net/projects/doxygen/files/rel-1.9.6/doxygen-1.9.6.linux.bin.tar.gz/download \\
+          curl --fail --location --retry 3 --retry-delay 2 \
+            https://sourceforge.net/projects/doxygen/files/rel-1.9.6/doxygen-1.9.6.linux.bin.tar.gz/download \
             --output "$archive"
-          echo "8354583f86416586d35397c8ee7e719f5aa5804140af83cf7ba39a8c5076bdb8  $archive" \\
+          echo "8354583f86416586d35397c8ee7e719f5aa5804140af83cf7ba39a8c5076bdb8  $archive" \
             | sha256sum --check
           tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP"
 
@@ -122,7 +122,7 @@ jobs:
           rm -rf docSiteContent/static/doxygen/html
           mkdir -p docSiteContent/static/doxygen/html
           cp --archive FMT/Documentation/html/. docSiteContent/static/doxygen/html/
-          printf 'tag=%s\\ncommit=%s\\n' "$FMT_TAG" "$FMT_COMMIT" \\
+          printf 'tag=%s\ncommit=%s\n' "$FMT_TAG" "$FMT_COMMIT" \
             > docSiteContent/static/doxygen/FMT_VERSION
 
       - name: Set up Go for Hugo modules
@@ -217,9 +217,9 @@ jobs:
           set -euo pipefail
           rm -rf docSiteContent/static/doxygen/html docs
           mkdir -p docSiteContent/static/doxygen/html docs
-          cp --archive generated/docSiteContent/static/doxygen/html/. \\
+          cp --archive generated/docSiteContent/static/doxygen/html/. \
             docSiteContent/static/doxygen/html/
-          cp generated/docSiteContent/static/doxygen/FMT_VERSION \\
+          cp generated/docSiteContent/static/doxygen/FMT_VERSION \
             docSiteContent/static/doxygen/FMT_VERSION
           cp --archive generated/docs/. docs/
 
