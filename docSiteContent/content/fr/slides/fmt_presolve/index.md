@@ -109,7 +109,7 @@ flowchart LR
     subgraph Réduction du nombre d'éléments
     E -- Oui -->F["Éliminer l'attribut"]
     F --> E
-    E -- Non -->G["Aggrégat inutile?"]
+    E -- Non -->G["Agrégat inutile?"]
     G -- Oui -->H["Éliminer l'aggrégat"]
     H --> G
     end
@@ -135,7 +135,7 @@ flowchart LR
 <div class=mermaid>
 flowchart LR
     B{"Aucune opérabilité?"} -- Oui -->C["Élimine l'action"]
-    B -- Non -->D{"Ligne d'opérabilité inutile?"}
+    B -- Non -->D{"Ligne d'opérabilité inutile ?"}
     subgraph Réduction du nombre d'éléments
     D -- Oui -->E{"Éliminer cette opérabilité"}
     E --> D
@@ -153,7 +153,7 @@ flowchart LR
 <div class=mermaid>
 flowchart LR
     B{"Aucune action?"} -- Oui -->C["Élimine la transition"]
-    B -- Non -->D{"Ligne de source inutile?"}
+    B -- Non -->D{"Ligne de source inutile ?"}
     subgraph Réduction du nombre d'éléments
     D -- Oui -->E{"Éliminer cette source et ses targets"}
     E --> D
@@ -182,7 +182,7 @@ flowchart LR
 <div class=mermaid>
 flowchart LR
     B{"RHS de 0?"} -- Oui -->C["Output d'actions?"]
-    C -- Oui -->D["Transformer la contrainte en yields et opérabilité d'action et l'éliminer"]
+    C -- Oui -->D["Transformer la contrainte en yields et en opérabilité d'action, puis l'éliminer"]
     C -- Non -->E["Output d'inventaire?"]
     E -- Oui -->D
     E -- Non -->F["Conserver la contrainte"]

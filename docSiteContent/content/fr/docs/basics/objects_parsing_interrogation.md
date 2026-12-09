@@ -25,7 +25,7 @@ Maintenant, imaginez que chaque fonction que vous utilisez est associée à un o
 
 À son tour, l'objet peut avoir des "propriétés", qui sont exactement ce à quoi cela ressemble. Par exemple, disons que notre classe `chat` a trois propriétés : `nom` (qui peut être une chaîne de caractères), `age` (qui peut être un nombre) et `effrayé` (qui est un booléen, `true` ou `false`).
 
-Dans notre exemple précédent, avant d'utiliser `pluto.aboyer_sur(felix)`, la propriété `felix.peur` pouvait être `false`. Mais maintenant que nous avons utilisé `pluto.aboyer_sur(felix)`, `felix.peur` s'est surement changé en `true`.
+Dans notre exemple précédent, avant d'utiliser `pluto.aboyer_sur(felix)`, la propriété `felix.peur` pouvait être `false`. Mais maintenant que nous avons utilisé `pluto.aboyer_sur(felix)`, `felix.peur` a sûrement changé et est maintenant à `true`.
 
 Enfin, une *classe parent* en programmation orientée objet signifie que la *classe enfant* *héritera* automatiquement de toutes les fonctions et propriétés de la fonction parent.
 
@@ -139,7 +139,7 @@ if __name__ == "__main__":
 		print("FMT needs to be compiled with OSI")
 ```
 
-Que ce soit dans le terminal de R ou de Python, les codes précédents devraient affichier la même chose :
+Que ce soit dans le terminal de R ou de Python, les codes précédents devraient afficher la même chose :
 
 ```bash
 Reading Models/TWD_land/TWD_land.pri
@@ -156,7 +156,7 @@ Comme on peut le voir, FMT indique qu'il a lu le scénario "LP", et il affiche s
 
 ## L'espace de noms `Core`.
 
-L'espace de nom `Core` contient les éléments utilisés par FMT "sous le capot" pour faire fonctionner l'objet `FMTModel`.
+L'espace de noms `Core` contient les éléments utilisés par FMT "sous le capot" pour faire fonctionner l'objet `FMTModel`.
 
 Par exemple, il contient les objets :
 

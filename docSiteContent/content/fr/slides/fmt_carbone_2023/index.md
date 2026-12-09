@@ -69,15 +69,15 @@ slides:
         Productivité_nette_de_l'écosystème
         }
    }
-   IA_par_pixel --> Entrainement
-   State Entrainement {
+   IA_par_pixel --> Entraînement
+   State Entraînement {
      direction LR
      CPF2328 --> Global
      CPF2328 --> Pessière
      CPF2328 --> Sapinière
      CPF2328 --> Érablière
      }
-   Entrainement --> Validation
+   Entraînement --> Validation
    State Validation {
      direction LR
      Spatial --> 07152
@@ -115,12 +115,12 @@ slides:
          (i)Cellule --> Âge
          (i)Cellule --> Opérabilité
          (i)Globale --> Taille_des_blocs
-         (i)Globale --> Délai_dadjacence
+         (i)Globale --> Délai_d'adjacence
        }
        Intrants --> IA
       state Générateur {
        direction LR
-       Calcul_2328 --> Apprentisage
+       Calcul_2328 --> Apprentissage
      }
      State IA {
         Générateur --> Prédiction
@@ -209,7 +209,7 @@ Modèle IA de spatialisation (avec carbone)           :crit,des14,2023-02-01,202
   *OUTPUT NEP_Total
   *SOURCE ? ? ? _INVENT NEP
 
-  ;Inventaire de la biomasse anérienne et souterraine en (c)
+  ;Inventaire de la biomasse aérienne et souterraine en (c)
   *OUTPUT Biomasse_Total
   *SOURCE ? ? ? _INVENT AG_Biomass_C + ? ? ? _INVENT BG_Biomass_C
 

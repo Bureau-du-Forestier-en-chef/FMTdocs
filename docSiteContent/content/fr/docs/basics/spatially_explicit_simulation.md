@@ -67,7 +67,7 @@ Dans un `FMTLineGraph`, chaque noeud représente l'état des strates à l'intér
 
 {{< figure src="docs/FMTlinegraph_visual.png" >}}
 
-Cependant, contrairement à l'objet `FMTGraph` décrit dans la section sur [l'optimisation spatialement référencée](../spatially_referenced_optimization), le `FMTLineGraph ne contient pas une énumération complète de toutes les actions et états possibles pour les strates dans le pixel : au lieu de cela, il ne contient qu'une solution, ou une évolution possible pour les strates.
+Cependant, contrairement à l'objet `FMTGraph` décrit dans la section sur [l'optimisation spatialement référencée](../spatially_referenced_optimization), le `FMTLineGraph` ne contient pas une énumération complète de toutes les actions et états possibles pour les strates dans le pixel : au lieu de cela, il ne contient qu'une solution, ou une évolution possible pour les strates.
 
 ## Faire des transitions avec des sorties uniques
 
@@ -145,7 +145,7 @@ Avec :
 
 Une fois que vous avez une solution/ un calendrier spatialement référencé (voir [optimisation spatialement référencé](../spatially_referenced_optimization)) et que vous avez défini le paysage initial pour le `FMTSesModel` (voir les sections précédentes), vous pouvez utiliser `FMTSesModel.GreedyreferenceBuild()` pour faire la simulation proprement dite, et obtenir un calendrier d'opérations spatialement explicite basé sur le calendrier d'opérations spatialement référencé.
 
-`FMTSesModel.GreedyreferenceBuild()` a besoin de la solution spatialement référencée d'un `FMTLpModel` (ou d'un `FMTNssModel`), sous la forme d'un objet `FMTSchedule`. Cette solution décrit quel développement (ou strates) est récolté pour une période donnée, avec quelle action, et sur quelle surface/zone.
+`FMTSesModel.GreedyreferenceBuild()` a besoin de la solution spatialement référencéee d'un `FMTLpModel` (ou d'un `FMTNssModel`), sous la forme d'un objet `FMTSchedule`. Cette solution décrit quel développement (ou strates) est récolté pour une période donnée, avec quelle action, et sur quelle surface/zone.
 
 Le `FMTSchedule` d'un `FMTLpModel` ou `FMTNssModel` solutionné peut être récupéré en utilisant leur fonction `getSolution()`. Cependant, la fonction récupérera la solution pour une période ; vous devrez boucler autour des périodes pour obtenir les solutions pour chaque période d'intérêt, et pour indiquer si vous voulez que la solution prenne en compte les développements bloqués (*locked*).
 

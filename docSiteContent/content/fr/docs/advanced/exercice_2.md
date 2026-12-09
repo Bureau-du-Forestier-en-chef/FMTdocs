@@ -48,7 +48,7 @@ Essayez alors de créer en langage Python le script suivant :
 	- `-rep` qui indique le nombre d'itérations à faire
 	- `-len` qui indique le nombre de périodes du modèle stratégique
 	- `-rel` qui indique le nombre de périodes sur lesquelles la replanification va se faire
-	- `-thr` qui indique le nombre de coeurs de CPU à utiliser pour faire des itérations en parralèle
+	- `-thr` qui indique le nombre de cœurs de CPU à utiliser pour faire des itérations en parallèle
 
 Ensuite, le script devra :
 
@@ -62,8 +62,8 @@ Ensuite, le script devra :
 - Créer le modèle tactique en utilisant le nom de scénario fournis par `-tac`
 	- Faire en sorte que le modèle tactique se fasse sur la durée de une période
 	- Faire en sorte que le modèle global utilise le nombre de threads indiqués par `-thr` pour la résolution en parallèle
-- Ajouter les outputs selectionnés par l'argument `-out` dans une liste depuis les outputs des modèles
-- Préparer la tâche de replanning par le biais de la fonction `Parallel.FMTreplanningtask()` en fournissant à la fonction :
+- Ajouter les outputs sélectionnés par l'argument `-out` dans une liste depuis les outputs des modèles
+- Préparer la tâche de replanification par le biais de la fonction `Parallel.FMTreplanningtask()` en fournissant à la fonction :
 	- Le modèle stratégique
 	- Le modèle stochastique
 	- Le modèle tactique
@@ -71,7 +71,7 @@ Ensuite, le script devra :
 	- Le dossier où les outputs seront mis
 	- Le format des outputs (ici, `.csv`)
 	- [Tous les autres arguments nécéssaires à la fonction](../../../../doxygen/html/classParallel_1_1FMTReplanningTask.html)
-- Lancer la tâche de replanning par le biais de la fonction `Parallel.FMTTaskHandler()`
+- Lancer la tâche de replanification par le biais de la fonction `Parallel.FMTTaskHandler()`
 
 Lorsque vous avez terminé, ou si vous êtes bloqué.e, **vous pouvez afficher la correction de cet exercice pour du code Python en cliquant sur le bouton "Révéler la correction" ci-dessous**.
 
@@ -95,7 +95,7 @@ if __name__ == "__main__":
     ap.add_argument("-fol", "--folder", required=True,help="Dossier de sortie")
     ap.add_argument("-rep", "--replicates", required=True,help="Nombre de replicas")
     ap.add_argument("-len", "--strategiclength", required=True,help="Nombre de periode du strategique")
-    ap.add_argument("-rel", "--replanninglength", required=True,help="Nombre de periode de re-plannification")
+    ap.add_argument("-rel", "--replanninglength", required=True,help="Nombre de périodes de replanification")
     ap.add_argument("-thr", "--threads", required=True,help="Nombre de threads")
     ap.add_argument("-com","--compresstime", nargs="+",help="Compress time sous la forme 20,5 40,8")
     args = vars(ap.parse_args())
@@ -138,7 +138,7 @@ Après avoir téléchargé les fichiers d'exemples de FMT (voir plus haut), ouvr
 
 Ce scénario `Globalex1` est un scénario que nous utiliserons comme [modèle stratégique ou modèle global](../replanning#le-modèle-stratégique).
 
-**Prenez le temps d'observer le contenu de ses fichiers**; en particulier, jetez un oeil à ses actions, ses objectifs et ses contraintes.
+**Prenez le temps d'observer le contenu de ses fichiers**; en particulier, jetez un œil à ses actions, ses objectifs et ses contraintes.
 
 **Faites de même avec le modèle `Localex1`**, que nous utiliserons comme [modèle tactique ou modèle local](../replanning#le-modèle-tactique).
 
@@ -161,9 +161,9 @@ Cette commande indique au script créé dans la première partie que nous voulon
 - Faire 10 itérations
 - Solutionner le modèle stratégique sur 20 périodes
 - Faire la replannification sur 20 périodes
-- Utiliser 2 coeurs de CPU pour faire des itérations en parallèle
+- Utiliser 2 cœurs de CPU pour faire des itérations en parallèle
 
-Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX1`.
+Une fois que la commande s'est exécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX1`.
 
 **Avec une tolérance à la rupture de stock de 5%, quelle est la probabilité de maintenir `OVOLREC` jusqu’à la période 10 dans le modèle tactique ?**
 
@@ -217,16 +217,16 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex2` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex2 -tac Localex1 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT -fol replanning_EX2 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX2`.
+Une fois que la commande s'est exécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX2`.
 
 **Avec une tolérance à la rupture de stock de 5%, quelle est la probabilité de maintenir `OVOLREC` jusqu’à la période 10 dans le modèle tactique ?**
 
-**Y-as-t-il un gain vis-à-vis de la question 1 ?**
+**Y a-t-il un gain vis-à-vis de la question 1 ?**
 
 {{< spoiler text="Révéler la correction" >}}
 En regardant les résultats de `outputsdrift.csv`, on peut voir que `OVOLREC` garde une probabilité de `1` de ne pas diminuer de plus de 5% tout du long des 20 périodes. Ainsi, il y a une probabilité maximale que `OVOLREC` se maintiennent au-dessus de 5% de baisse dans le modèle tactique `Localex1`, lorsque l'on utilise le modèle stratégique `Globalex2`.
 
-On a donc un gain clair vis-à-vis de la question 1, pour laquelle `OVOLREC` ne pouvait pas se maintenir au-dessus d'une baisse de 5% à partir de la 7ième période. Cela est surement dû au fait que l'on a forcé `Globalex2` à ne pas récolter trop, ce qui a rendu le fait de maintenir ce niveau dans `Localex1` plus facile.
+On a donc un gain clair vis-à-vis de la question 1, pour laquelle `OVOLREC` ne pouvait pas se maintenir au-dessus d'une baisse de 5% à partir de la 7e période. Cela est sûrement dû au fait que l'on a forcé `Globalex2` à ne pas récolter trop, ce qui a rendu le fait de maintenir ce niveau dans `Localex1` plus facile.
 {{< /spoiler >}}
 
 ### Question 3
@@ -264,11 +264,11 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex1` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex1 -tac Localex3 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT -fol replanning_EX3 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX3`.
+Une fois que la commande s'est exécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX3`.
 
 **Avec une tolérance à la rupture de stock de 5%, quelle est la probabilité de maintenir `OVOLREC` jusqu’à la période 10 dans le modèle tactique ?**
 
-**Y-as-t-il un gain vis-à-vis de la question 1 ?**
+**Y a-t-il un gain vis-à-vis de la question 1 ?**
 
 {{< spoiler text="Révéler la correction" >}}
 En regardant les résultats de `outputsdrift.csv` dans `Examples/Python/replanning/replanning_EX3`, on peut voir que `OVOLREC` a une probabilité de `1` de ne pas diminuer de plus de 5% par rapport au modèle stratégique à la période 8; mais que cette probabilité passe à `0` à partir de la période 9, et reste à `0` pendant toutes les autres périodes. Ainsi, il est certain que `OVOLREC` ne se maintiendra pas au-dessus d'une baisse de 5% jusqu'a la période 10.
@@ -315,7 +315,7 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex1` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex1 -tac Localex4 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT,OVOLRECPEUPLEMENT1,OVOLRECPEUPLEMENT2 -fol replanning_EX4 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, **rendez vous dans le fichier `Localex4.csv` du dossier `replanning_EX4`, et observez les résultats des outputs `OVOLRECPEUPLEMENT1` et `OVOLRECPEUPLEMENT2`**. En particulier, vous pouvez creer une table pivot dans un logiciel comme Microsoft Excel afin d'obtenir un graphe montrant l'évolution de ces mesures à travers les périodes de temps, avec une courbe pour chacune des itérations.
+Une fois que la commande s'est exécutée, **rendez-vous dans le fichier `Localex4.csv` du dossier `replanning_EX4`, et observez les résultats des outputs `OVOLRECPEUPLEMENT1` et `OVOLRECPEUPLEMENT2`**. En particulier, vous pouvez créer un tableau croisé dynamique dans un logiciel comme Microsoft Excel afin d'obtenir un graphe montrant l'évolution de ces mesures à travers les périodes de temps, avec une courbe pour chacune des itérations.
 
 En même temps, ouvrez les fichiers `PEUPLEMENT1.csv` et `PEUPLEMENT2.csv`, et observez leur contenu. Chaque colonne correspond à des valeurs que le modèle tactique devait suivre pour une itération, avec chaque ligne contenant une valeur pour une période donnée.
 
@@ -370,7 +370,7 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex1` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex1 -tac Localex5 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT -fol replanning_EX5 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, **comparez l'évolution de l'output du niveau de plantations `OSUPPL` dans le modèle tactique `Localex1` (dans le dossier `replanning_EX1` créé à la question 1) à l'évolution de `OSUPPL` dans le modèle tactique `Localex5` (dans le dossier `replanning_EX5`)**. Comme précédemment, vous pouvez utiliser une table pivot dans un logiciel comme Microsoft Excel afin d'obtenir un graphe montrant l'évolution de ces mesures à travers les périodes de temps, avec une courbe pour chacune des itérations.
+Une fois que la commande s'est exécutée, **comparez l'évolution de l'output du niveau de plantations `OSUPPL` dans le modèle tactique `Localex1` (dans le dossier `replanning_EX1` créé à la question 1) à l'évolution de `OSUPPL` dans le modèle tactique `Localex5` (dans le dossier `replanning_EX5`)**. Comme précédemment, vous pouvez utiliser une table pivot dans un logiciel comme Microsoft Excel afin d'obtenir un graphe montrant l'évolution de ces mesures à travers les périodes de temps, avec une courbe pour chacune des itérations.
 
 **Quelles différences observez-vous entre `Localex1` et `Localex5` ? ?**
 
@@ -381,18 +381,18 @@ On peut voir que le modèle tactique `Localex1` arrive à soutenir le niveau de 
 {{< figure src="docs/grapheExercice2_replanning_Exercice5.png" >}}
 
 
-En comparaison, dans `Localex5`, on peut voir que le niveau de `OSUPPL` est beaucoup plus variable et instable. Il atteind rapidement des valeurs de 0, à cause du fait que les contraintes du modèle le concernant sont ignorées après la période 2, comme montré sur ce graphe :
+En comparaison, dans `Localex5`, on peut voir que le niveau de `OSUPPL` est beaucoup plus variable et instable. Il atteint rapidement des valeurs de 0, à cause du fait que les contraintes du modèle le concernant sont ignorées après la période 2, comme montré sur ce graphe :
 
 {{< figure src="docs/grapheExercice2_replanning_Exercice5-2.png" >}}
 
-Ainsi, il semble que le fait d'ignorer les contraintes concernant `OSUPPL` à bien fonctionné.
+Ainsi, il semble que le fait d'ignorer les contraintes concernant `OSUPPL` a bien fonctionné.
 {{< /spoiler >}}
 
 ### Question 6
 
 À présent, dupliquez le dossier `Localex1` et renommez-le `Localex6` (supprimez le dossier existant s'il existe déjà).
 
-**Modifiez ensuite le fichier `TWD_land.opt` de `Localex6` afin de forcer ce modèle tactique à réaliser de 100% du niveau de récolte (`OVOLREC`) du modèle stratégique, avec une variabilité de 1% autorisée pour le dépassement de la valeur (donc au moins 100%, et au plus 101%) avec le mot clé [`_SETFROMGLOBAL(poids)`](../replanning/#_setfromglobalratio)**.
+**Modifiez ensuite le fichier `TWD_land.opt` de `Localex6` afin de forcer ce modèle tactique à réaliser 100 % du niveau de récolte (`OVOLREC`) du modèle stratégique, avec une variabilité de 1% autorisée pour le dépassement de la valeur (donc au moins 100%, et au plus 101%) avec le mot clé [`_SETFROMGLOBAL(poids)`](../replanning/#_setfromglobalratio)**.
 
 {{< spoiler text="Révéler la correction" >}}
 Le contenu de `TWD_land.opt` du scénario `Localex6` doit alors être :
@@ -425,7 +425,7 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex1` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex1 -tac Localex6 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT -fol replanning_EX6 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX6`.
+Une fois que la commande s'est exécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX6`.
 
 **Comparez à présent la probabilité de maintenir une récolte similaire à l'exercice 1 (avec `Localex1`) en regardant le contenu de `outputsdrift.csv` dans `replanning_EX1` et `replanning_EX6`.**
 
@@ -473,7 +473,7 @@ Lancez ensuite une replannification avec le modèle stratégique `Globalex7` et 
 python Replanner.py -pri ../../Models/TWD_land/TWD_land.pri -str Globalex7 -tac Localex1 -sto Globalnofire -out OVOLREC,OSUPREC,OSUPPL,VOLINVENT -fol replanning_EX7 -rep 10 -len 20 -rel 20 -thr 2
 ```
 
-Une fois que la commande s'est éxécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX7`.
+Une fois que la commande s'est exécutée, regardez les sorties présentes dans le dossier `Examples/Python/replanning/replanning_EX7`.
 
 **Observez à présent comment se compare le maintient du niveau des plantations (output `OSSUPL`) entre ceux de la question 1, et ceux de cette replannification en regardant les fichiers `outputsdrift.csv` de `replanning_EX1` et `replanning_EX7`**.
 

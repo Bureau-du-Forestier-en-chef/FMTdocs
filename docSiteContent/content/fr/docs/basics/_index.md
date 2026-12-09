@@ -64,7 +64,7 @@ Pour cette raison, un modèle était nécessaire pour transformer les informatio
 
 De 2019 à aujourd'hui, de nombreuses fonctionnalités ont été implémentées pour améliorer les performances de FMT, et sa capacité à faire de la replanification.
 
-## Quels est le futur de FMT ?
+## Quel est le futur de FMT ?
 
 - Une interface utilisateur.ice pour certaines fonctions utiles aux analystes du BFEC, et pour son intégration avec GCBM
 - Optimisation spatialement explicite (actuellement, l'optimisation se fait au niveau spatialement référencé, et les résultats sont ensuite rendus spatialement explicites avec des [heuristiques](https://en.wikipedia.org/wiki/Heuristic))
