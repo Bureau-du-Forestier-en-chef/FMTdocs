@@ -11,7 +11,7 @@ from pathlib import Path
 FMT_REPOSITORY_URL = "https://github.com/Bureau-du-Forestier-en-chef/FMT.git"
 VERSION_MARKER = Path("docSiteContent/static/doxygen/FMT_VERSION")
 STABLE_TAG_PATTERN = re.compile(
-    r"^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$"
 )
 SHA_PATTERN = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 
@@ -33,7 +33,7 @@ def newest_stable_tag(ls_remote_output: str) -> tuple[str, str]:
         if not line.strip():
             continue
         try:
-            sha, ref = line.split("\\t", maxsplit=1)
+            sha, ref = line.split("\t", maxsplit=1)
         except ValueError as error:
             raise ValueError(f"Unexpected git ls-remote output: {line!r}") from error
 
@@ -123,9 +123,9 @@ def main() -> None:
     if not output_path:
         raise RuntimeError("GITHUB_OUTPUT is not set; run this script from GitHub Actions.")
     with Path(output_path).open("a", encoding="utf-8") as output:
-        output.write(f"should_refresh={'true' if refresh else 'false'}\\n")
-        output.write(f"fmt_tag={latest_tag}\\n")
-        output.write(f"fmt_commit={latest_commit}\\n")
+        output.write(f"should_refresh={'true' if refresh else 'false'}\n")
+        output.write(f"fmt_tag={latest_tag}\n")
+        output.write(f"fmt_commit={latest_commit}\n")
 
 
 if __name__ == "__main__":
