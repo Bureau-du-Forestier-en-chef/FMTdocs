@@ -1,0 +1,81 @@
+name: Deploy documentation to GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy Hugo site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go for Hugo modules
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22.x"
+          cache-dependency-path: docSiteContent/go.sum
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.111.0"
+          extended: true
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Remove previous generated site
+        shell: pwsh
+        run: |
+          if (Test-Path docs) {
+            Remove-Item docs -Recurse -Force
+          }
+
+      - name: Build documentation
+        shell: pwsh
+        run: |
+          ./UpdateDocs.ps1
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      - name: Verify generated site
+        shell: pwsh
+        run: |
+          $indexPath = Join-Path "docs" "index.html"
+
+          if (-not (Test-Path $indexPath -PathType Leaf)) {
+            throw "Hugo build did not generate docs/index.html."
+          }
+
+          if ((Get-Item $indexPath).Length -eq 0) {
+            throw "Generated docs/index.html is empty."
+          }
+
+          Write-Host "Hugo generated a non-empty docs/index.html."
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
